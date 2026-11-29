@@ -140,6 +140,22 @@ a.btn,button.btn{background:var(--red);color:#fff;text-decoration:none;border:0;
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#26262d;color:var(--text);border:1px solid var(--line);border-radius:20px;padding:9px 16px;font:13px system-ui,sans-serif;opacity:0;pointer-events:none;transition:.25s;z-index:6}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.blob,.track{animation:none}}
+
+/* Akıllı keşif asistanı */
+.assistant{background:linear-gradient(145deg,rgba(35,26,22,.96),rgba(19,19,23,.96));border:1px solid rgba(212,168,67,.42);border-radius:18px;padding:16px;margin:0 0 24px;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.assistant-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.assistant-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(212,168,67,.13);color:var(--gold);font-size:18px}
+.assistant-title{font:600 17px Fraunces,Georgia,serif}
+.assistant-copy{font:13px/1.5 system-ui,sans-serif;color:#b8b4a9;margin:0 0 12px}
+.assistant-row{display:flex;gap:8px}
+.assistant-input{min-width:0;flex:1;background:#101014;border:1px solid #39343a;border-radius:11px;padding:12px;color:var(--text);font:14px system-ui,sans-serif;outline:none}
+.assistant-input:focus{border-color:var(--gold)}
+.assistant-send{border:0;border-radius:11px;background:var(--gold);color:#17130a;font:700 13px system-ui,sans-serif;padding:0 15px;cursor:pointer}
+.assistant-hints{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.assistant-hint{border:1px solid #403a31;border-radius:20px;padding:6px 9px;color:#d6c8a4;background:transparent;font:11px system-ui,sans-serif;cursor:pointer}
+.assistant-feedback{font:12px/1.45 system-ui,sans-serif;color:var(--gold);margin:10px 0 0;min-height:16px}
+@media(max-width:390px){.assistant-row{flex-direction:column}.assistant-send{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -166,6 +182,24 @@ a.btn,button.btn{background:var(--red);color:#fff;text-decoration:none;border:0;
     </div>
 
     <div id="hero"></div>
+
+    <section class="assistant" aria-labelledby="assistant-title">
+      <div class="assistant-head">
+        <div class="assistant-mark" aria-hidden="true">✦</div>
+        <div class="assistant-title" id="assistant-title">Bulizle’ye anlat, birlikte bulalım</div>
+      </div>
+      <p class="assistant-copy">Aklındaki havayı tarif et. Örneğin: “Bu akşam sürükleyici, çok karanlık olmayan bir bilim kurgu filmi; 2 saati geçmesin.”</p>
+      <form class="assistant-row" id="assistant-form">
+        <input class="assistant-input" id="assistant-prompt" maxlength="240" autocomplete="off" placeholder="Nasıl bir şey izlemek istersin?" aria-label="İzleme isteğini yaz">
+        <button class="assistant-send" type="submit">Bana bul</button>
+      </form>
+      <div class="assistant-hints">
+        <button type="button" class="assistant-hint" data-prompt="Güldüren, hafif ve keyifli bir film">Keyifli bir şey</button>
+        <button type="button" class="assistant-hint" data-prompt="Gerilimli, merak uyandıran bir dizi">Gerilimli bir dizi</button>
+        <button type="button" class="assistant-hint" data-prompt="Duygusal, etkileyici bir film">Duygusal bir film</button>
+      </div>
+      <p class="assistant-feedback" id="assistant-feedback" aria-live="polite"></p>
+    </section>
 
     <div class="lrow"><p class="pick-label" style="margin:0">Nasıl hissediyorsun?</p><button class="fbtn" id="fbtn">Filtreler</button></div>
     <div id="fpanel" class="fpanel hide"></div>
@@ -326,6 +360,47 @@ MOODS.forEach(m=>{
   const b=el('button','mood'); b.appendChild(svg(m.e,'ln')); b.appendChild(document.createTextNode(m.k));
   b.onclick=()=>startMood(m); $('moods').appendChild(b);
 });
+// Metinle istek anlama: TMDB keşif parametrelerine dönüştürülür; harici bir sohbet modeli kullanılmaz.
+function interpretRequest(raw){
+  const s=raw.toLocaleLowerCase('tr-TR');
+  let m=MOODS.find(x=>x.k==='Komik / keyifli');
+  if(/korku|ürküt|dehşet|paranormal/.test(s)) m=MOODS.find(x=>x.k==='Gerilim / korku');
+  else if(/gerilim|gizem|polisiye|suç|ters köşe|merak/.test(s)) m=MOODS.find(x=>x.k==='Gerilim / korku');
+  else if(/aksiyon|adrenalin|savaş|tempo|enerjik/.test(s)) m=MOODS.find(x=>x.k==='Enerjik / aksiyon');
+  else if(/romantik|aşk|sevgili/.test(s)) m=MOODS.find(x=>x.k==='Romantik');
+  else if(/üzgün|duygusal|ağlat|dram|hüzün/.test(s)) m=MOODS.find(x=>x.k==='Üzgün / duygusal');
+  else if(/yorgun|rahat|hafif|sakin|aile|çocuk/.test(s)) m=MOODS.find(x=>x.k==='Yorgun / rahat');
+  flt.type=/\\bdizi|\\bseri|\\bseries|\\bsezon/.test(s)?'tv':/\\bfilm|\\bsinema/.test(s)?'movie':'all';
+  flt.genre='';
+  if(/bilim kurgu|uzay|gelecek|robot/.test(s)) flt.genre='Bilim kurgu';
+  else if(/komedi|komik/.test(s)) flt.genre='Komedi';
+  else if(/dram|duygusal/.test(s)) flt.genre='Dram';
+  else if(/aksiyon/.test(s)) flt.genre='Aksiyon';
+  else if(/animasyon|anime/.test(s)) flt.genre='Animasyon';
+  else if(/suç|mafya|dedektif/.test(s)) flt.genre='Suç';
+  if(/90'?lar|doksan/.test(s)) flt.era='90’lar ve öncesi';
+  else if(/2000'?ler|2000-2009/.test(s)) flt.era='2000’ler';
+  else if(/2010'?lar/.test(s)) flt.era='2010’lar';
+  else if(/2020|yeni yapım|son yıllar/.test(s)) flt.era='2020 ve sonrası';
+  else flt.era='all';
+  flt.dur=/kısa|100 dakika|100 dk|90 dakika|90 dk|1,5 saat|bir buçuk saat/.test(s)?'short':'all';
+  save('flt',flt); buildFilters();
+  return m;
+}
+async function runAssistant(raw){
+  const feedback=$('assistant-feedback'), prompt=raw.trim();
+  if(prompt.length<4){feedback.textContent='Biraz daha tarif eder misin?';return;}
+  if(!KEY){feedback.textContent='Öneri alabilmek için önce ücretsiz TMDB API anahtarını eklemelisin.';checkKey();return;}
+  const selected=interpretRequest(prompt);
+  mood=selected; seen=new Set();
+  feedback.textContent='İsteğini yorumladım; tür, dönem ve süre tercihlerini eşleştiriyorum…';
+  $('rtitle').textContent='Senin isteğine göre';
+  await recommend();
+  if(!$('v-results').classList.contains('hide')) feedback.textContent='Tercihlerin önerilere uygulandı. Beğenmediysen başka öneri isteyebilirsin.';
+}
+$('assistant-form').addEventListener('submit',e=>{e.preventDefault();runAssistant($('assistant-prompt').value);});
+document.querySelectorAll('.assistant-hint').forEach(b=>b.addEventListener('click',()=>{$('assistant-prompt').value=b.dataset.prompt;runAssistant(b.dataset.prompt);}));
+
 function startMood(m){
   if(!KEY){checkKey();window.scrollTo(0,0);toast('Önce API anahtarını gir');return;}
   if(mood!==m){seen=new Set();} mood=m; recommend();
