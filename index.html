@@ -193,11 +193,11 @@ async function loadHeroShowcase(){
   poster.hidden=false;
   poster.onerror=()=>{poster.hidden=true};
   $('#heroTitle').textContent=title;
-  $('#heroMeta').textContent=type+' · '+(yearOf(pick)||'Yeni keşif')+(state.mood?' · '+moodNames[state.mood]+' moduna uygun':'');
+  $('#heroMeta').textContent=type+' · '+(yearOf(pick)||'Yeni keşif');
   $('#heroRating').textContent='★ '+Number(pick.vote_average||0).toFixed(1)+' izleyici puanı';
   $('#heroFeatured').setAttribute('aria-label',title+' adlı öne çıkan '+type.toLocaleLowerCase('tr'));
   const label=$('.screen-result-label');
-  if(label)label.textContent=state.mood?moodNames[state.mood].toLocaleUpperCase('tr')+' MODUNA GÖRE SEÇİLDİ':'SANA GÖRE SEÇİLDİ';
+  if(label)label.textContent='HAFTANIN POPÜLERLERİ';
   const rail=$('#heroPosterTrack');
   const featured=picks.slice(0,12);
   const posterCard=x=>'<button class="hero-mini-poster" type="button" data-hero-id="'+Number(x.id)+'" data-hero-type="'+(x.media_type==='tv'?'tv':'movie')+'" aria-label="'+esc(x.title||x.name||'Yapım detayını aç')+'"><img loading="lazy" src="https://image.tmdb.org/t/p/w185'+x.poster_path+'" alt=""><span>'+esc(x.title||x.name||'Yapım')+'</span></button>';
