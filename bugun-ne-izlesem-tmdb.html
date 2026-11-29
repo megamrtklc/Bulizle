@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bugün Ne İzlesem? (TMDB)</title>
+<style>
+:root{--bg:#0b0b0d;--card:#16161a;--line:#2a2a31;--text:#f3efe6;--mute:#9a968c;--gold:#d4a843;--red:#c0242f}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+.wrap{max-width:600px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:30px;margin:8px 0 4px}
+h1 span{color:var(--gold)}
+.sub{color:var(--mute);font:14px system-ui,sans-serif;margin:0 0 20px}
+.moods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mood{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:16px 10px;font:15px system-ui,sans-serif;cursor:pointer}
+.mood .e{display:block;font-size:26px;margin-bottom:6px}
+.mood.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#1d1a12}
+#out{margin-top:22px}
+.item{display:flex;gap:14px;background:linear-gradient(180deg,#1a1a1f,#131316);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.poster{flex:0 0 112px;width:112px;aspect-ratio:2/3;border-radius:8px;object-fit:cover;background:#222;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.info{flex:1;min-width:0}
+.tag{display:inline-block;font:11px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:2px 8px;margin-bottom:6px}
+.rate{float:right;font:700 13px system-ui,sans-serif;color:var(--gold)}
+h2{margin:0 0 4px;font-size:19px;line-height:1.2}
+.meta{font:12px system-ui,sans-serif;color:var(--mute);margin:0 0 8px}
+.crew{font:12px/1.45 system-ui,sans-serif;color:#bdb9ae;margin:0 0 8px}
+.crew b{color:var(--gold);font-weight:600}
+.ov{margin:0 0 10px;font:13px/1.5 system-ui,sans-serif;color:#d8d4ca;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.plats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.plat{background:#24242b;border-radius:6px;padding:4px 9px;font:12px system-ui,sans-serif}
+.plat.sub{border:1px solid var(--gold);color:var(--gold)}
+.lbl{font:11px system-ui,sans-serif;color:var(--mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+a.btn{background:var(--red);color:#fff;text-decoration:none;border-radius:8px;padding:9px 13px;font:600 13px system-ui,sans-serif}
+a.btn.alt{background:#2a2a31}
+.again{width:100%;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:12px;padding:13px;font:15px system-ui,sans-serif;cursor:pointer}
+.status{color:var(--mute);text-align:center;padding:24px 0;font:14px system-ui,sans-serif}
+.setup{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:16px;margin-bottom:18px;font:14px/1.5 system-ui,sans-serif}
+.setup input{width:100%;margin:10px 0;padding:11px;border-radius:8px;border:1px solid var(--line);background:#0f0f12;color:var(--text);font-size:14px}
+.setup button{background:var(--gold);color:#111;border:0;border-radius:8px;padding:10px 16px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.setup a{color:var(--gold)}
+.foot{color:var(--mute);font:11px/1.5 system-ui,sans-serif;text-align:center;margin-top:20px}
+.foot a{color:var(--mute);cursor:pointer}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bugün ne <span>izlesem?</span></h1>
+  <p class="sub">Ruh halini seç, TMDB’den sana üç film veya dizi getireyim.</p>
+
+  <div class="setup hide" id="setup">
+    <b>TMDB API anahtarı gerekli</b><br>
+    <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org → Ayarlar → API</a> sayfasından ücretsiz alabilirsin. “API Key (v3)” veya “API Read Access Token” ikisi de olur.
+    <input id="key" type="password" placeholder="Anahtarı buraya yapıştır" autocomplete="off">
+    <button id="saveKey">Kaydet</button>
+  </div>
+
+  <div class="moods" id="moods"></div>
+  <div id="out"></div>
+
+  <div class="foot">
+    <a id="changeKey">Anahtarı değiştir</a><br><br>
+    This product uses the TMDB API but is not endorsed or certified by TMDB.<br>
+    İzleme platformu verisi JustWatch tarafından sağlanır.
+  </div>
+</div>
+
+<script>
+const API='https://api.themoviedb.org/3', IMG='https://image.tmdb.org/t/p/';
+// m: film türleri, t: dizi türleri, nm: hariç tutulan film türleri, nt: hariç dizi türleri (| = veya, , = ve)
+const MOODS=[
+ {k:'Üzgün / duygusal',e:'😢',m:'18',t:'18',nm:'35,27',nt:'35'},
+ {k:'Enerjik / aksiyon',e:'⚡',m:'28|12',t:'10759'},
+ {k:'Romantik',e:'💕',m:'10749',t:'18|10766',nm:'27,53',nt:'80,9648'},
+ {k:'Komik / keyifli',e:'😄',m:'35',t:'35'},
+ {k:'Gerilim / korku',e:'👻',m:'27|53',t:'9648|80'},
+ {k:'Yorgun / rahat',e:'🛋️',m:'35|10751|16',t:'35|10751|16'}
+];
+let KEY='',mood=null,seen=new Set(),busy=false;
+const $=id=>document.getElementById(id), out=$('out');
+
+try{KEY=localStorage.getItem('tmdb_key')||'';}catch(e){}
+function checkKey(){ $('setup').classList.toggle('hide',!!KEY); }
+$('saveKey').onclick=()=>{
+  const v=$('key').value.trim(); if(!v) return;
+  KEY=v; try{localStorage.setItem('tmdb_key',v);}catch(e){}
+  $('key').value=''; checkKey(); if(mood) recommend();
+};
+$('changeKey').onclick=()=>{KEY='';try{localStorage.removeItem('tmdb_key');}catch(e){} checkKey();};
+checkKey();
+
+function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+MOODS.forEach(m=>{
+  const b=el('button','mood');
+  b.appendChild(el('span','e',m.e)); b.appendChild(document.createTextNode(m.k));
+  b.onclick=()=>{
+    if(mood!==m){seen=new Set();} mood=m;
+    document.querySelectorAll('.mood').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    recommend();
+  };
+  $('moods').appendChild(b);
+});
+
+async function api(path,params={}){
+  const u=new URL(API+path);
+  Object.entries(params).forEach(([k,v])=>{ if(v!==undefined&&v!=='') u.searchParams.set(k,v); });
+  const opt={};
+  if(KEY.startsWith('eyJ')) opt.headers={Authorization:'Bearer '+KEY,accept:'application/json'};
+  else u.searchParams.set('api_key',KEY);
+  const r=await fetch(u,opt);
+  if(!r.ok){const e=new Error('http');e.status=r.status;throw e;}
+  return r.json();
+}
+
+async function candidates(type){
+  const isM=type==='movie';
+  const page=1+Math.floor(Math.random()*5);
+  const r=await api('/discover/'+(isM?'movie':'tv'),{
+    with_genres:isM?mood.m:mood.t,
+    without_genres:isM?mood.nm:mood.nt,
+    'vote_average.gte':7,
+    'vote_count.gte':isM?800:300,
+    sort_by:'popularity.desc',
+    page,language:'tr-TR'
+  });
+  return shuffle(r.results.filter(x=>x.poster_path&&!seen.has(type+x.id)).map(x=>({type,id:x.id})));
+}
+
+async function recommend(){
+  if(busy||!mood) return;
+  if(!KEY){checkKey();return;}
+  busy=true; setStatus('Sana uygun yapımlar aranıyor…');
+  try{
+    const [mv,tv]=await Promise.all([candidates('movie'),candidates('tv')]);
+    let picks=[...mv.slice(0,2),...tv.slice(0,1)];
+    const rest=shuffle([...mv.slice(2),...tv.slice(1)]);
+    while(picks.length<3&&rest.length) picks.push(rest.shift());
+    if(!picks.length) throw new Error('empty');
+    const details=await Promise.all(picks.map(p=>detail(p)));
+    render(shuffle(details));
+  }catch(e){
+    if(e.status===401) { setStatus('API anahtarı geçersiz görünüyor. Aşağıdan “Anahtarı değiştir” ile yenisini gir.'); }
+    else if(e.status===429) setStatus('Çok hızlı denedin, biraz bekleyip tekrar dene.');
+    else setStatus('Bir sorun oldu. İnternetini kontrol edip tekrar dene.');
+  }
+  busy=false;
+}
+
+async function detail(p){
+  const d=await api('/'+p.type+'/'+p.id,{language:'tr-TR',append_to_response:'videos,credits,watch/providers',include_video_language:'tr,en,null'});
+  if(!d.overview){
+    try{const en=await api('/'+p.type+'/'+p.id,{language:'en-US'}); d.overview=en.overview||'';}catch(e){}
+  }
+  d._type=p.type; seen.add(p.type+p.id);
+  return d;
+}
+
+function setStatus(t){out.textContent='';out.appendChild(el('div','status',t));}
+
+function render(list){
+  out.textContent='';
+  list.forEach(d=>{
+    const isM=d._type==='movie';
+    const title=isM?d.title:d.name;
+    const year=(isM?d.release_date:d.first_air_date||'').slice(0,4);
+    const c=el('div','item');
+
+    let poster;
+    if(d.poster_path){poster=el('img','poster');poster.src=IMG+'w342'+d.poster_path;poster.alt=title+' afişi';poster.loading='lazy';}
+    else poster=el('div','poster');
+    c.appendChild(poster);
+
+    const inf=el('div','info');
+    inf.appendChild(el('span','rate','⭐ '+(d.vote_average||0).toFixed(1)));
+    inf.appendChild(el('div','tag',(isM?'Film':'Dizi')+(year?' · '+year:'')));
+    inf.appendChild(el('h2','',title));
+
+    const genres=(d.genres||[]).slice(0,3).map(g=>g.name).join(' / ');
+    const dur=isM?(d.runtime?d.runtime+' dk':''):(d.number_of_seasons?d.number_of_seasons+' sezon':'');
+    const meta=[dur,genres].filter(Boolean).join(' · ');
+    if(meta) inf.appendChild(el('p','meta',meta));
+
+    const crew=el('p','crew');
+    let lead=isM?((d.credits&&d.credits.crew)||[]).filter(x=>x.job==='Director').map(x=>x.name).slice(0,2):((d.created_by||[]).map(x=>x.name).slice(0,2));
+    if(lead.length){crew.appendChild(el('b','',isM?'Yönetmen: ':'Yaratıcı: '));crew.appendChild(document.createTextNode(lead.join(', ')));}
+    const cast=((d.credits&&d.credits.cast)||[]).slice(0,3).map(x=>x.name);
+    if(cast.length){ if(lead.length) crew.appendChild(document.createElement('br')); crew.appendChild(el('b','','Oyuncular: '));crew.appendChild(document.createTextNode(cast.join(', '))); }
+    if(crew.childNodes.length) inf.appendChild(crew);
+
+    if(d.overview) inf.appendChild(el('p','ov',d.overview));
+
+    // Platformlar (Türkiye)
+    const tr=(d['watch/providers']&&d['watch/providers'].results&&d['watch/providers'].results.TR)||null;
+    const pl=el('div','plats');
+    if(tr&&(tr.flatrate||tr.rent||tr.buy)){
+      (tr.flatrate||[]).forEach(p=>pl.appendChild(el('span','plat sub',p.provider_name)));
+      const paid=[...(tr.rent||[]),...(tr.buy||[])].filter((p,i,a)=>a.findIndex(q=>q.provider_id===p.provider_id)===i&&!(tr.flatrate||[]).some(f=>f.provider_id===p.provider_id));
+      paid.slice(0,3).forEach(p=>pl.appendChild(el('span','plat',p.provider_name+' (kirala/satın al)')));
+    } else pl.appendChild(el('span','lbl','Türkiye’de platform bilgisi bulunamadı'));
+    inf.appendChild(pl);
+
+    // Butonlar
+    const btns=el('div','btns');
+    const vids=((d.videos&&d.videos.results)||[]).filter(v=>v.site==='YouTube'&&(v.type==='Trailer'||v.type==='Teaser'));
+    vids.sort((a,b)=>(b.iso_639_1==='tr')-(a.iso_639_1==='tr')||(b.type==='Trailer')-(a.type==='Trailer'));
+    const tUrl=vids.length?'https://www.youtube.com/watch?v='+encodeURIComponent(vids[0].key):'https://www.youtube.com/results?search_query='+encodeURIComponent(title+' '+year+' fragman');
+    const a1=el('a','btn','▶ Fragmanı izle'); a1.href=tUrl; a1.target='_blank'; a1.rel='noopener noreferrer'; btns.appendChild(a1);
+    if(tr&&tr.link){const a2=el('a','btn alt','Nerede izlenir?'); a2.href=tr.link; a2.target='_blank'; a2.rel='noopener noreferrer'; btns.appendChild(a2);}
+    inf.appendChild(btns);
+
+    c.appendChild(inf);
+    out.appendChild(c);
+  });
+  const again=el('button','again','↻ Başka öner');
+  again.onclick=recommend;
+  out.appendChild(again);
+}
+</script>
+</body>
+</html>
