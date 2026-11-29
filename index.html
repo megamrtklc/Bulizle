@@ -370,7 +370,7 @@ function interpretRequest(raw){
   else if(/romantik|aşk|sevgili/.test(s)) m=MOODS.find(x=>x.k==='Romantik');
   else if(/üzgün|duygusal|ağlat|dram|hüzün/.test(s)) m=MOODS.find(x=>x.k==='Üzgün / duygusal');
   else if(/yorgun|rahat|hafif|sakin|aile|çocuk/.test(s)) m=MOODS.find(x=>x.k==='Yorgun / rahat');
-  flt.type=/\\bdizi|\\bseri|\\bseries|\\bsezon/.test(s)?'tv':/\\bfilm|\\bsinema/.test(s)?'movie':'all';
+  flt.type=/\bdizi|\bseri|\bseries|\bsezon/.test(s)?'tv':/\bfilm|\bsinema/.test(s)?'movie':'all';
   flt.genre='';
   if(/bilim kurgu|uzay|gelecek|robot/.test(s)) flt.genre='Bilim kurgu';
   else if(/komedi|komik/.test(s)) flt.genre='Komedi';
