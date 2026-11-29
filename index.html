@@ -39,6 +39,39 @@ body{background:radial-gradient(ellipse at 78% 0%,#3b3028 0,transparent 30%),#0d
 @media(max-width:850px){.hero{gap:20px}.hero-visual{height:280px}.results{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:270px}.moods{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){.wrap{width:calc(100% - 28px)}.top{height:64px}.hero{padding:44px 0 28px;grid-template-columns:1fr;gap:22px;min-height:0}.hero h1{font-size:52px}.hero p{font-size:14px}.hero-visual{height:210px}.visual-poster{width:118px;height:168px}.hero-proof{gap:10px}.section{margin:26px 0 34px}.section h2{font-size:21px}.discover-panel{padding:15px}.prompt{display:grid;grid-template-columns:1fr auto}.prompt input{height:49px;font-size:13px}.prompt .primary{min-width:auto;padding:10px 13px}.quick-line{display:block}.quick-line .field-label{margin-bottom:9px}.quick-line .chips{gap:6px}.quick-line .chip{font-size:11px;padding:7px 9px}.moods{grid-template-columns:repeat(3,1fr)}.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poster{height:235px}.saved-list{grid-template-columns:1fr 1fr}.movie-body{padding:10px}.movie-title{font-size:13px}.reason{font-size:11px}.movie-actions{gap:5px}.small-btn{font-size:11px}}
 @media(max-width:390px){.hero h1{font-size:44px}.poster{height:205px}.hero-actions>*{flex:1}.hero-proof{font-size:10px}}
+
+/* Welcome experience: cinematic discovery interface */
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;inset:2% -8% 0;background:radial-gradient(ellipse at 78% 42%,#b17c4630,transparent 42%),radial-gradient(ellipse at 8% 10%,#5d547b20,transparent 40%);pointer-events:none}
+.hero-visual.discovery-stage{height:390px;min-height:390px;border-radius:30px;background:radial-gradient(ellipse at 50% 42%,#55402e 0,#252631 43%,#11131a 78%);border-color:#ffffff24;perspective:900px}
+.discovery-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff08 48%,transparent 70%);transform:translateX(-100%);animation:stageShine 8s ease-in-out infinite}
+.stage-orbit{position:absolute;border:1px solid #e8b86d25;border-radius:50%;width:330px;height:330px;transform:rotate(-24deg) scaleY(.42);animation:orbitPulse 7s ease-in-out infinite}
+.orbit-two{width:410px;height:410px;transform:rotate(32deg) scaleY(.4);animation-delay:-3s}
+.stage-label{position:absolute;top:22px;left:24px;font-size:9px;letter-spacing:2px;color:#e8c995;font-weight:800;z-index:3}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9bd4a9;box-shadow:0 0 12px #9bd4a9;margin-right:7px;animation:livePulse 1.8s infinite}
+.stage-center{position:relative;z-index:2;transform:rotateY(-8deg) rotateX(2deg);animation:screenFloat 6s ease-in-out infinite}
+.stage-screen{width:260px;padding:15px;border-radius:17px;background:linear-gradient(145deg,#292c37,#171922);border:1px solid #ffffff35;box-shadow:0 25px 65px #0009,0 0 35px #d9a45d14}
+.screen-top{display:flex;justify-content:space-between;align-items:center;color:#aaa;font-size:10px}
+.screen-brand{font-weight:900;color:#f4f0e8;font-size:12px}.screen-brand i{font-style:normal;display:inline-grid;place-items:center;width:19px;height:19px;border-radius:6px;background:linear-gradient(135deg,#f2d49d,#bb8244);color:#17130e;margin-right:4px}
+.screen-question{font-size:21px;font-weight:850;line-height:1.08;margin:19px 0 12px;letter-spacing:-.7px}.screen-question em{font-style:normal;color:#edc78e}
+.screen-moods{display:flex;gap:5px;flex-wrap:wrap}.screen-moods span{font-size:8px;padding:6px 7px;border:1px solid #ffffff1a;border-radius:20px;color:#e7dfd2;background:#ffffff08}
+.screen-divider{height:1px;background:#ffffff18;margin:14px 0 11px}.screen-result-label{font-size:8px;letter-spacing:1.5px;color:#d8ad70;font-weight:800}
+.screen-result{display:flex;gap:10px;align-items:center;margin-top:8px}.result-poster{width:48px;height:64px;border-radius:7px;background:linear-gradient(145deg,#b27a4c,#303342 58%,#12141b);display:grid;place-items:center;box-shadow:0 7px 18px #0007}.result-poster span{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#f0ce96;color:#17130e;font-size:9px}
+.result-copy{display:grid;gap:4px}.result-copy b{font-size:11px}.result-copy small{font-size:9px;color:#aeb0ba}.result-copy strong{font-size:9px;color:#e8bd7e}
+.float-card{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #ffffff24;border-radius:13px;background:#20222bdc;backdrop-filter:blur(12px);box-shadow:0 12px 30px #0007;animation:floatCard 5s ease-in-out infinite}
+.float-card>span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#e8b86d20;color:#f1cc91;font-size:16px}
+.float-card div{display:grid;gap:2px}.float-card b{font-size:10px}.float-card small{font-size:8px;color:#aeb0ba}
+.float-mood{left:2%;top:36%;animation-delay:-1.5s}.float-match{right:1%;bottom:25%;animation-delay:-3s}
+.stage-foot{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:8px;letter-spacing:2px;color:#c3b8a7;z-index:3}.stage-foot i{width:3px;height:3px;background:#d9a45d;border-radius:50%}
+@keyframes screenFloat{0%,100%{transform:rotateY(-8deg) rotateX(2deg) translateY(0)}50%{transform:rotateY(-4deg) rotateX(0) translateY(-9px)}}
+@keyframes floatCard{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes orbitPulse{0%,100%{opacity:.35;scale:1}50%{opacity:.8;scale:1.06}}
+@keyframes livePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 #9bd4a966}50%{opacity:.7;box-shadow:0 0 0 6px #9bd4a900}}
+@keyframes stageShine{0%,55%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+@media(max-width:850px){.hero-visual.discovery-stage{height:340px;min-height:340px}}
+@media(max-width:650px){.hero-visual.discovery-stage{height:290px;min-height:290px}.stage-screen{width:220px;padding:12px}.screen-question{font-size:18px;margin:14px 0 10px}.float-mood{left:1%;top:30%}.float-match{right:0;bottom:22%}.float-card{padding:8px}.float-card>span{width:25px;height:25px}.float-card b{font-size:9px}.float-card small{font-size:7px}.stage-label{top:15px;left:16px}.stage-foot{bottom:12px}}
+@media(prefers-reduced-motion:reduce){.discovery-stage *,.discovery-stage:before{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -52,10 +85,24 @@ body{background:radial-gradient(ellipse at 78% 0%,#3b3028 0,transparent 30%),#0d
    <div class="eyebrow">BULİZLE · KİŞİSEL İZLEME REHBERİN</div>
    <h1>Bu akşam<br>ne <em>izlesek?</em></h1>
    <p>Binlerce film ve dizi arasından, gerçekten izlemeye değer olanı bul. Popüler yapımlar, yüksek puanlı keşifler ve sana özel öneriler tek yerde.</p>
-   <div class="hero-actions"><button class="primary" onclick="document.querySelector('#kesfet').scrollIntoView({behavior:'smooth'})">Bana bir şey öner →</button><button class="ghost" onclick="document.querySelector('#populer').scrollIntoView({behavior:'smooth'})">Popüler yapımları keşfet</button></div>
+   <div class="hero-actions"><button class="primary" onclick="document.querySelector('#kesfet').scrollIntoView({behavior:'smooth'})">Bana bir şey öner →</button><button class="ghost" onclick="document.querySelector('#sonuclar').scrollIntoView({behavior:'smooth'})">Popüler yapımları keşfet</button></div>
    <div class="hero-proof"><span>✦ Popüler seçkiler</span><span>★ İzleyici puanları</span><span>♡ Kişisel listen</span></div>
   </div>
-  <div class="hero-visual"><div class="visual-glow"></div><div class="visual-poster poster-back"><span>HİKÂYENİ BUL</span></div><div class="visual-poster poster-front"><span>BU AKŞAMIN<br>FİLMİ</span><b>▶</b></div><div class="visual-caption"><small>SONRAKİ FAVORİN</small><strong>Bir keşif uzağında.</strong></div></div>
+  <div class="hero-visual discovery-stage">
+   <div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div><div class="visual-glow"></div>
+   <div class="stage-label"><span class="live-dot"></span> KEŞFETMEYE HAZIR</div>
+   <div class="stage-center"><div class="stage-screen">
+    <div class="screen-top"><span class="screen-brand"><i>B</i> bulizle</span><span class="screen-dots">•••</span></div>
+    <div class="screen-question">Bugün nasıl<br><em>hissediyorsun?</em></div>
+    <div class="screen-moods"><span>☀ Keyifli</span><span>⚡ Heyecanlı</span><span>◉ Gerilim</span></div>
+    <div class="screen-divider"></div>
+    <div class="screen-result-label">SANA GÖRE SEÇİLDİ</div>
+    <div class="screen-result"><div class="result-poster"><span>▶</span></div><div class="result-copy"><b>Yeni favorini keşfet</b><small>Popüler · Yüksek puanlı</small><strong>★ İzleyici puanlarıyla</strong></div></div>
+   </div></div>
+   <div class="float-card float-mood"><span>☀</span><div><b>Ruh hâlini seç</b><small>Moduna uygun öneriler</small></div></div>
+   <div class="float-card float-match"><span>✦</span><div><b>Sana özel keşif</b><small>Tercihlerine göre eşleşme</small></div></div>
+   <div class="stage-foot"><span>FİLM</span><i></i><span>DİZİ</span><i></i><span>BELGESEL</span></div>
+  </div>
  </section>
  <section class="section" id="kesfet">
   <div class="section-head"><div><div class="eyebrow">SANA ÖZEL KEŞİF</div><h2>Nasıl bir şey izlemek istersin?</h2><div class="sub">Bir cümle yaz veya aşağıdan ruh hâlini seç.</div></div></div>
