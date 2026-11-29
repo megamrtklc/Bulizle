@@ -82,6 +82,20 @@ body{background:radial-gradient(ellipse at 78% 0%,#3b3028 0,transparent 30%),#0d
 .result-copy b{max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:650px){.result-poster{flex-basis:50px;width:50px;height:68px}.result-copy b{max-width:125px}}
 
+
+/* Animated real-title poster showcase */
+.hero-poster-rail{position:absolute;z-index:1;left:0;right:0;bottom:43px;height:88px;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hero-poster-track{height:100%;display:flex;align-items:center;gap:10px;width:max-content;animation:posterMarquee 38s linear infinite;will-change:transform}
+.hero-poster-rail:hover .hero-poster-track{animation-play-state:paused}
+.hero-mini-poster{width:54px;height:78px;flex:0 0 54px;position:relative;border:1px solid #ffffff40;border-radius:8px;overflow:hidden;background:#292b34;box-shadow:0 8px 22px #0009;opacity:.76;transform:rotate(-3deg);transition:opacity .2s,transform .2s}
+.hero-mini-poster:nth-child(even){transform:rotate(3deg) translateY(5px)}
+.hero-mini-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-mini-poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000b)}
+.hero-mini-poster span{position:absolute;z-index:1;left:5px;right:5px;bottom:5px;font-size:7px;line-height:1.15;font-weight:800;color:#fff;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes posterMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:650px){.hero-poster-rail{bottom:39px;height:72px}.hero-poster-track{gap:7px}.hero-mini-poster{width:45px;height:65px;flex-basis:45px}}
+@media(prefers-reduced-motion:reduce){.hero-poster-track{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -111,6 +125,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#3b3028 0,transparent 30%),#0d
    </div></div>
    <div class="float-card float-mood"><span>☀</span><div><b>Ruh hâlini seç</b><small>Moduna uygun öneriler</small></div></div>
    <div class="float-card float-match"><span>✦</span><div><b>Sana özel keşif</b><small>Tercihlerine göre eşleşme</small></div></div>
+   <div class="hero-poster-rail" aria-label="Haftanın popüler film ve dizileri"><div class="hero-poster-track" id="heroPosterTrack"></div></div>
    <div class="stage-foot"><span>FİLM</span><i></i><span>DİZİ</span><i></i><span>BELGESEL</span></div>
   </div>
  </section>
@@ -176,6 +191,11 @@ async function loadHeroShowcase(){
   $('#heroMeta').textContent=type+' · '+(yearOf(pick)||'Yeni keşif');
   $('#heroRating').textContent='★ '+Number(pick.vote_average||0).toFixed(1)+' izleyici puanı';
   $('#heroFeatured').setAttribute('aria-label',title+' adlı öne çıkan '+type.toLocaleLowerCase('tr'));
+  const rail=$('#heroPosterTrack');
+  const featured=picks.slice(0,12);
+  const posterCard=x=>'<button class="hero-mini-poster" type="button" data-hero-id="'+Number(x.id)+'" data-hero-type="'+(x.media_type==='tv'?'tv':'movie')+'" aria-label="'+esc(x.title||x.name||'Yapım detayını aç')+'"><img loading="lazy" src="https://image.tmdb.org/t/p/w185'+x.poster_path+'" alt=""><span>'+esc(x.title||x.name||'Yapım')+'</span></button>';
+  rail.innerHTML=featured.map(posterCard).join('')+featured.map(posterCard).join('');
+  rail.querySelectorAll('.hero-mini-poster').forEach(b=>{b.style.pointerEvents='auto';b.addEventListener('click',()=>details(Number(b.dataset.heroId),b.dataset.heroType))});
  }catch(e){console.warn('Bulizle vitrin görseli yüklenemedi:',e.message)}
 }
 async function api(path,params={}){let k=key();if(!k)throw Error('Önce Ayarlar bölümünden TMDB API anahtarını ekle.');let u=new URL(API+path);Object.entries({...params,api_key:k,language:'tr-TR',region:'TR'}).forEach(([a,b])=>{if(b!==''&&b!=null)u.searchParams.set(a,b)});let r=await fetch(u);if(!r.ok)throw Error('TMDB bağlantısı başarısız ('+r.status+'). API anahtarını kontrol et.');return r.json()}
