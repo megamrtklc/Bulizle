@@ -3,26 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bugün Ne İzlesem? (TMDB)</title>
+<meta name="theme-color" content="#0b0b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ne İzlesem">
+<title>Bugün Ne İzlesem?</title>
 <style>
 :root{--bg:#0b0b0d;--card:#16161a;--line:#2a2a31;--text:#f3efe6;--mute:#9a968c;--gold:#d4a843;--red:#c0242f}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
-.wrap{max-width:600px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:30px;margin:8px 0 4px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh;padding-top:env(safe-area-inset-top,0px)}
+.hide{display:none!important}
+
+/* Hareketli arka plan */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.34;animation:float 24s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#8a1c26;top:-90px;left:-90px}
+.b2{width:300px;height:300px;background:#7a5d17;top:38%;right:-110px;animation-duration:30s}
+.b3{width:280px;height:280px;background:#2a2150;bottom:-70px;left:12%;animation-duration:36s}
+@keyframes float{to{transform:translate(70px,50px) scale(1.18)}}
+.bg::after{content:'';position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+
+.wrap{max-width:600px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+
+/* Üst marka */
+.brand{display:flex;align-items:center;gap:10px;margin:6px 0 22px}
+.logo{width:36px;height:36px;border:1px solid var(--gold);border-radius:9px;display:grid;place-items:center;color:var(--gold);background:rgba(212,168,67,.06)}
+.logo svg{width:20px;height:20px}
+.eyebrow{font:600 11px system-ui,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:36px;line-height:1.08;margin:0 0 10px;font-weight:600}
 h1 span{color:var(--gold)}
-.sub{color:var(--mute);font:14px system-ui,sans-serif;margin:0 0 20px}
+.sub{color:#b8b4a9;font:15px/1.55 system-ui,sans-serif;margin:0 0 20px;max-width:450px}
+
+/* Afiş şeridi */
+.rail{overflow:hidden;margin:0 -16px 24px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);min-height:138px}
+.track{display:flex;gap:10px;width:max-content;animation:scroll 70s linear infinite}
+.track img{width:92px;height:138px;border-radius:8px;object-fit:cover;opacity:.82;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+.pick-label{font:600 12px system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
 .moods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mood{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:16px 10px;font:15px system-ui,sans-serif;cursor:pointer}
-.mood .e{display:block;font-size:26px;margin-bottom:6px}
-.mood.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#1d1a12}
-#out{margin-top:22px}
-.item{display:flex;gap:14px;background:linear-gradient(180deg,#1a1a1f,#131316);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.poster{flex:0 0 112px;width:112px;aspect-ratio:2/3;border-radius:8px;object-fit:cover;background:#222;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.mood{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(22,22,26,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:15px 14px;font:15px system-ui,sans-serif;cursor:pointer;transition:border-color .15s,transform .1s}
+.mood:hover{border-color:#4a4a54}
+.mood:active{transform:scale(.97)}
+.mood svg{width:22px;height:22px;flex:0 0 22px}
+svg.ln{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.surprise{width:100%;margin-top:12px;background:linear-gradient(90deg,var(--red),#8e1a23);border:0;color:#fff;border-radius:14px;padding:15px;font:600 15px system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.surprise svg{width:20px;height:20px;stroke:#fff}
+
+/* Üst çubuk (sonuçlar) */
+.topbar{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(22,22,26,.8);display:grid;place-items:center;cursor:pointer;color:var(--text);padding:0}
+.iconbtn svg{width:20px;height:20px;stroke:var(--text)}
+.ttl{font-size:21px}
+
+/* Kartlar */
+.item{display:flex;gap:14px;background:linear-gradient(180deg,rgba(26,26,31,.95),rgba(19,19,22,.95));border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.poster{flex:0 0 112px;width:112px;height:auto;align-self:flex-start;aspect-ratio:2/3;border-radius:8px;object-fit:cover;background:#222;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.item.sm .poster{flex-basis:76px;width:76px}
 .info{flex:1;min-width:0}
-.tag{display:inline-block;font:11px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:2px 8px;margin-bottom:6px}
-.rate{float:right;font:700 13px system-ui,sans-serif;color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.tag{display:inline-block;font:11px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:2px 8px}
+.right{display:flex;align-items:center;gap:8px}
+.rate{font:700 13px system-ui,sans-serif;color:var(--gold)}
+.fav{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.fav svg{width:17px;height:17px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linejoin:round}
+.fav.on svg{fill:var(--gold)}
 h2{margin:0 0 4px;font-size:19px;line-height:1.2}
 .meta{font:12px system-ui,sans-serif;color:var(--mute);margin:0 0 8px}
 .crew{font:12px/1.45 system-ui,sans-serif;color:#bdb9ae;margin:0 0 8px}
@@ -33,78 +79,156 @@ h2{margin:0 0 4px;font-size:19px;line-height:1.2}
 .plat.sub{border:1px solid var(--gold);color:var(--gold)}
 .lbl{font:11px system-ui,sans-serif;color:var(--mute)}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-a.btn{background:var(--red);color:#fff;text-decoration:none;border-radius:8px;padding:9px 13px;font:600 13px system-ui,sans-serif}
-a.btn.alt{background:#2a2a31}
+a.btn,button.btn{background:var(--red);color:#fff;text-decoration:none;border:0;border-radius:8px;padding:9px 13px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.btn.alt{background:#2a2a31}
 .again{width:100%;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:12px;padding:13px;font:15px system-ui,sans-serif;cursor:pointer}
-.status{color:var(--mute);text-align:center;padding:24px 0;font:14px system-ui,sans-serif}
+.why{background:rgba(212,168,67,.07);border-left:2px solid var(--gold);border-radius:4px;padding:8px 10px;margin:0 0 12px;font:12px/1.5 system-ui,sans-serif;color:#cfc9b9}
+.why b{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.note{font:12px/1.55 system-ui,sans-serif;color:var(--mute);margin:-6px 0 16px}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .2s}
+.mbox{width:100%;max-width:640px;background:#111114;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.7);animation:pop .25s}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 16px;gap:10px}
+.mhead span{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame{aspect-ratio:16/9;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.mfoot{display:block;text-align:center;padding:11px;color:var(--mute);font:12px system-ui,sans-serif;text-decoration:none}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.status{color:var(--mute);text-align:center;padding:36px 0;font:14px system-ui,sans-serif}
+.empty{text-align:center;padding:48px 20px;color:var(--mute);font:14px/1.6 system-ui,sans-serif}
+.empty svg{width:40px;height:40px;margin-bottom:12px}
+
+/* Kurulum */
 .setup{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:16px;margin-bottom:18px;font:14px/1.5 system-ui,sans-serif}
 .setup input{width:100%;margin:10px 0;padding:11px;border-radius:8px;border:1px solid var(--line);background:#0f0f12;color:var(--text);font-size:14px}
 .setup button{background:var(--gold);color:#111;border:0;border-radius:8px;padding:10px 16px;font:600 14px system-ui,sans-serif;cursor:pointer}
 .setup a{color:var(--gold)}
-.foot{color:var(--mute);font:11px/1.5 system-ui,sans-serif;text-align:center;margin-top:20px}
-.foot a{color:var(--mute);cursor:pointer}
-.hide{display:none}
+.foot{color:var(--mute);font:11px/1.5 system-ui,sans-serif;text-align:center;margin-top:24px}
+.foot a{cursor:pointer;text-decoration:underline}
+
+/* Alt gezinme */
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(11,11,13,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{flex:1;max-width:200px;background:none;border:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;font:11px system-ui,sans-serif;padding:6px;cursor:pointer}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#26262d;color:var(--text);border:1px solid var(--line);border-radius:20px;padding:9px 16px;font:13px system-ui,sans-serif;opacity:0;pointer-events:none;transition:.25s;z-index:6}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.blob,.track{animation:none}}
 </style>
 </head>
 <body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
 <div class="wrap">
-  <h1>Bugün ne <span>izlesem?</span></h1>
-  <p class="sub">Ruh halini seç, TMDB’den sana üç film veya dizi getireyim.</p>
 
-  <div class="setup hide" id="setup">
-    <b>TMDB API anahtarı gerekli</b><br>
-    <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org → Ayarlar → API</a> sayfasından ücretsiz alabilirsin. “API Key (v3)” veya “API Read Access Token” ikisi de olur.
-    <input id="key" type="password" placeholder="Anahtarı buraya yapıştır" autocomplete="off">
-    <button id="saveKey">Kaydet</button>
-  </div>
+  <!-- ANA SAYFA -->
+  <section id="v-home">
+    <div class="brand">
+      <div class="logo"><svg class="ln" viewBox="0 0 24 24" style="stroke:currentColor"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg></div>
+      <div class="eyebrow">Film ve dizi rehberi</div>
+    </div>
+    <h1>Bugün ne <span>izlesem?</span></h1>
+    <p class="sub">Ruh haline uygun, yüksek puanlı film ve dizileri saniyeler içinde bul.</p>
 
-  <div class="moods" id="moods"></div>
-  <div id="out"></div>
+    <div class="setup hide" id="setup">
+      <b>TMDB API anahtarı gerekli</b><br>
+      <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org → Ayarlar → API</a> sayfasından ücretsiz alabilirsin. “API Key (v3)” veya “API Read Access Token” ikisi de olur.
+      <input id="key" type="password" placeholder="Anahtarı buraya yapıştır" autocomplete="off">
+      <button id="saveKey">Kaydet</button>
+    </div>
 
-  <div class="foot">
-    <a id="changeKey">Anahtarı değiştir</a><br><br>
-    This product uses the TMDB API but is not endorsed or certified by TMDB.<br>
-    İzleme platformu verisi JustWatch tarafından sağlanır.
+    <div class="rail hide" id="rail" aria-hidden="true"><div class="track" id="track"></div></div>
+
+    <p class="pick-label">Bugün nasıl hissediyorsun?</p>
+    <div class="moods" id="moods"></div>
+    <button class="surprise" id="surprise"></button>
+
+    <div class="foot">
+      <a id="changeKey">Anahtarı değiştir</a><br><br>
+      This product uses the TMDB API but is not endorsed or certified by TMDB.<br>
+      İzleme platformu verisi JustWatch tarafından sağlanır.
+    </div>
+  </section>
+
+  <!-- SONUÇLAR -->
+  <section id="v-results" class="hide">
+    <div class="topbar"><button class="iconbtn" id="back" aria-label="Geri"></button><div class="ttl" id="rtitle"></div></div>
+    <p class="note">Seçtiğin ruh haline uyan türlerde, TMDB’de 7 ve üzeri puan almış, yeterince oy toplamış yapımlardan rastgele seçiyorum. Böylece her seferinde hem kaliteli hem farklı öneriler gelir.</p>
+    <div id="out"></div>
+  </section>
+
+  <!-- FAVORİLER -->
+  <section id="v-favs" class="hide">
+    <div class="topbar"><div class="ttl">Favorilerim</div></div>
+    <div id="favlist"></div>
+  </section>
+</div>
+
+<nav class="nav">
+  <button id="t-home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ana sayfa</button>
+  <button id="t-favs"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Favoriler</button>
+</nav>
+<div class="toast" id="toast"></div>
+<div class="modal hide" id="modal" role="dialog" aria-modal="true" aria-label="Fragman">
+  <div class="mbox">
+    <div class="mhead"><span id="mtitle"></span><button class="iconbtn" id="mclose" aria-label="Kapat"></button></div>
+    <div class="frame" id="frame"></div>
+    <a class="mfoot" id="mlink" target="_blank" rel="noopener noreferrer">Oynatılmıyorsa YouTube’da aç</a>
   </div>
 </div>
 
 <script>
-const API='https://api.themoviedb.org/3', IMG='https://image.tmdb.org/t/p/';
-// m: film türleri, t: dizi türleri, nm: hariç tutulan film türleri, nt: hariç dizi türleri (| = veya, , = ve)
-const MOODS=[
- {k:'Üzgün / duygusal',e:'😢',m:'18',t:'18',nm:'35,27',nt:'35'},
- {k:'Enerjik / aksiyon',e:'⚡',m:'28|12',t:'10759'},
- {k:'Romantik',e:'💕',m:'10749',t:'18|10766',nm:'27,53',nt:'80,9648'},
- {k:'Komik / keyifli',e:'😄',m:'35',t:'35'},
- {k:'Gerilim / korku',e:'👻',m:'27|53',t:'9648|80'},
- {k:'Yorgun / rahat',e:'🛋️',m:'35|10751|16',t:'35|10751|16'}
-];
-let KEY='',mood=null,seen=new Set(),busy=false;
-const $=id=>document.getElementById(id), out=$('out');
-
-try{KEY=localStorage.getItem('tmdb_key')||'';}catch(e){}
-function checkKey(){ $('setup').classList.toggle('hide',!!KEY); }
-$('saveKey').onclick=()=>{
-  const v=$('key').value.trim(); if(!v) return;
-  KEY=v; try{localStorage.setItem('tmdb_key',v);}catch(e){}
-  $('key').value=''; checkKey(); if(mood) recommend();
+const API='https://api.themoviedb.org/3', IMG='https://image.tmdb.org/t/p/', NS='http://www.w3.org/2000/svg';
+const ICONS={
+ drop:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+ bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>',
+ heart:'<path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4M9 9.5h.01M15 9.5h.01"/>',
+ eye:'<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>',
+ mark:'<path d="M6 4h12v17l-6-4-6 4z"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>'
 };
-$('changeKey').onclick=()=>{KEY='';try{localStorage.removeItem('tmdb_key');}catch(e){} checkKey();};
-checkKey();
-
-function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;}
+// m: film türleri, t: dizi türleri, nm/nt: hariç (| = veya, , = ve)
+const MOODS=[
+ {k:'Üzgün / duygusal',e:'drop',m:'18',t:'18',nm:'35,27',nt:'35'},
+ {k:'Enerjik / aksiyon',e:'bolt',m:'28|12',t:'10759'},
+ {k:'Romantik',e:'heart',m:'10749',t:'18|10766',nm:'27,53',nt:'80,9648'},
+ {k:'Komik / keyifli',e:'smile',m:'35',t:'35'},
+ {k:'Gerilim / korku',e:'eye',m:'27|53',t:'9648|80'},
+ {k:'Yorgun / rahat',e:'moon',m:'35|10751|16',t:'35|10751|16'}
+];
+let KEY='',mood=null,seen=new Set(),busy=false,favs=[];
+const $=id=>document.getElementById(id), out=$('out');
+const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function svg(name,cls){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');if(cls)s.setAttribute('class',cls);s.innerHTML=ICONS[name];return s;}
 
-MOODS.forEach(m=>{
-  const b=el('button','mood');
-  b.appendChild(el('span','e',m.e)); b.appendChild(document.createTextNode(m.k));
-  b.onclick=()=>{
-    if(mood!==m){seen=new Set();} mood=m;
-    document.querySelectorAll('.mood').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-    recommend();
-  };
-  $('moods').appendChild(b);
-});
+// Depolama
+try{KEY=localStorage.getItem('tmdb_key')||'';}catch(e){}
+try{favs=JSON.parse(localStorage.getItem('favs')||'[]');}catch(e){favs=[];}
+const saveFavs=()=>{try{localStorage.setItem('favs',JSON.stringify(favs));}catch(e){}};
+
+// Görünümler
+function show(v){
+  ['home','results','favs'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+  $('t-home').classList.toggle('on',v!=='favs'); $('t-favs').classList.toggle('on',v==='favs');
+  if(v==='favs') renderFavs();
+  window.scrollTo(0,0);
+}
+$('t-home').onclick=()=>show('home'); $('t-favs').onclick=()=>show('favs');
+$('back').appendChild(svg('back','ln')); $('back').onclick=()=>show('home');
+$('surprise').appendChild(svg('dice','ln')); $('surprise').appendChild(document.createTextNode('Beni şaşırt'));
+$('surprise').onclick=()=>{startMood(MOODS[Math.floor(Math.random()*MOODS.length)]);};
+
+function toast(t){const x=$('toast');x.textContent=t;x.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('show'),1800);}
+
+// Anahtar
+function checkKey(){ $('setup').classList.toggle('hide',!!KEY); if(KEY) loadRail(); }
+$('saveKey').onclick=()=>{const v=$('key').value.trim(); if(!v) return; KEY=v; try{localStorage.setItem('tmdb_key',v);}catch(e){} $('key').value=''; checkKey();};
+$('changeKey').onclick=()=>{KEY='';try{localStorage.removeItem('tmdb_key');}catch(e){} $('rail').classList.add('hide'); checkKey();};
 
 async function api(path,params={}){
   const u=new URL(API+path);
@@ -117,85 +241,131 @@ async function api(path,params={}){
   return r.json();
 }
 
+// Ana sayfadaki hareketli afiş şeridi
+async function loadRail(){
+  try{
+    const r=await api('/trending/all/week',{language:'tr-TR'});
+    const ps=r.results.filter(x=>x.poster_path&&(x.media_type==='movie'||x.media_type==='tv')).slice(0,14);
+    if(ps.length<6) return;
+    const tr=$('track'); tr.textContent='';
+    [0,1].forEach(()=>ps.forEach(p=>{const i=el('img');i.src=IMG+'w185'+p.poster_path;i.alt='';i.loading='lazy';tr.appendChild(i);}));
+    $('rail').classList.remove('hide');
+  }catch(e){}
+}
+
+// Ruh halleri
+MOODS.forEach(m=>{
+  const b=el('button','mood'); b.appendChild(svg(m.e,'ln')); b.appendChild(document.createTextNode(m.k));
+  b.onclick=()=>startMood(m); $('moods').appendChild(b);
+});
+function startMood(m){
+  if(!KEY){checkKey();window.scrollTo(0,0);toast('Önce API anahtarını gir');return;}
+  if(mood!==m){seen=new Set();} mood=m; recommend();
+}
+
 async function candidates(type){
-  const isM=type==='movie';
-  const page=1+Math.floor(Math.random()*5);
+  const isM=type==='movie', page=1+Math.floor(Math.random()*5);
   const r=await api('/discover/'+(isM?'movie':'tv'),{
-    with_genres:isM?mood.m:mood.t,
-    without_genres:isM?mood.nm:mood.nt,
-    'vote_average.gte':7,
-    'vote_count.gte':isM?800:300,
-    sort_by:'popularity.desc',
-    page,language:'tr-TR'
+    with_genres:isM?mood.m:mood.t, without_genres:isM?mood.nm:mood.nt,
+    'vote_average.gte':7,'vote_count.gte':isM?800:300,sort_by:'popularity.desc',page,language:'tr-TR'
   });
   return shuffle(r.results.filter(x=>x.poster_path&&!seen.has(type+x.id)).map(x=>({type,id:x.id})));
 }
 
 async function recommend(){
   if(busy||!mood) return;
-  if(!KEY){checkKey();return;}
-  busy=true; setStatus('Sana uygun yapımlar aranıyor…');
+  busy=true; show('results'); $('rtitle').textContent=mood.k; setStatus('Sana uygun yapımlar aranıyor…');
   try{
     const [mv,tv]=await Promise.all([candidates('movie'),candidates('tv')]);
     let picks=[...mv.slice(0,2),...tv.slice(0,1)];
     const rest=shuffle([...mv.slice(2),...tv.slice(1)]);
     while(picks.length<3&&rest.length) picks.push(rest.shift());
     if(!picks.length) throw new Error('empty');
-    const details=await Promise.all(picks.map(p=>detail(p)));
-    render(shuffle(details));
+    render(shuffle(await Promise.all(picks.map(detail))));
   }catch(e){
-    if(e.status===401) { setStatus('API anahtarı geçersiz görünüyor. Aşağıdan “Anahtarı değiştir” ile yenisini gir.'); }
+    if(e.status===401) setStatus('API anahtarı geçersiz görünüyor. Ana sayfadan “Anahtarı değiştir” ile yenisini gir.');
     else if(e.status===429) setStatus('Çok hızlı denedin, biraz bekleyip tekrar dene.');
     else setStatus('Bir sorun oldu. İnternetini kontrol edip tekrar dene.');
   }
   busy=false;
 }
-
 async function detail(p){
   const d=await api('/'+p.type+'/'+p.id,{language:'tr-TR',append_to_response:'videos,credits,watch/providers',include_video_language:'tr,en,null'});
-  if(!d.overview){
-    try{const en=await api('/'+p.type+'/'+p.id,{language:'en-US'}); d.overview=en.overview||'';}catch(e){}
-  }
-  d._type=p.type; seen.add(p.type+p.id);
-  return d;
+  if(!d.overview){try{const en=await api('/'+p.type+'/'+p.id,{language:'en-US'});d.overview=en.overview||'';}catch(e){}}
+  d._type=p.type; seen.add(p.type+p.id); return d;
 }
-
 function setStatus(t){out.textContent='';out.appendChild(el('div','status',t));}
+
+function trailerOf(d,title,year){
+  const v=((d.videos&&d.videos.results)||[]).filter(x=>x.site==='YouTube'&&(x.type==='Trailer'||x.type==='Teaser'));
+  v.sort((a,b)=>(b.iso_639_1==='tr')-(a.iso_639_1==='tr')||(b.type==='Trailer')-(a.type==='Trailer'));
+  if(v.length) return {key:v[0].key,url:'https://www.youtube.com/watch?v='+encodeURIComponent(v[0].key)};
+  return {key:'',url:'https://www.youtube.com/results?search_query='+encodeURIComponent(title+' '+year+' fragman')};
+}
+function linkBtn(txt,href,alt){const a=el('a','btn'+(alt?' alt':''),txt);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
+
+function trailerBtn(t,title,label){
+  if(!t.key) return linkBtn(label,t.url);
+  const b=el('button','btn',label); b.onclick=()=>openTrailer(t,title); return b;
+}
+function openTrailer(t,title){
+  $('mtitle').textContent=title+' · Fragman';
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(t.key)+'?autoplay=1&rel=0&playsinline=1';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title=title+' fragmanı';
+  $('frame').textContent=''; $('frame').appendChild(f);
+  $('mlink').href=t.url; $('modal').classList.remove('hide'); document.body.style.overflow='hidden';
+}
+function closeTrailer(){ $('modal').classList.add('hide'); $('frame').textContent=''; document.body.style.overflow=''; }
+function whyText(d,isM){
+  const ids=(isM?mood.m:mood.t).split(/[|,]/).map(Number);
+  const hit=(d.genres||[]).filter(g=>ids.includes(g.id)).map(g=>g.name);
+  let t='“'+mood.k+'” ruh haline uygun'+(hit.length?': '+hit.slice(0,2).join(' / ')+' türünde.':'.');
+  const v=d.vote_count||0;
+  t+=' '+(v?v.toLocaleString('tr-TR')+' oyla ':'')+(d.vote_average||0).toFixed(1)+' puan almış, yani izleyenlerce beğenilmiş.';
+  if(mood.k.indexOf('Yorgun')===0&&isM&&d.runtime&&d.runtime<=105) t+=' Kısa sürdüğü için yorgun bir akşama uygun.';
+  if(mood.k.indexOf('Enerjik')===0) t+=' Tempolu bir izleme için seçildi.';
+  return t;
+}
 
 function render(list){
   out.textContent='';
   list.forEach(d=>{
-    const isM=d._type==='movie';
-    const title=isM?d.title:d.name;
-    const year=(isM?d.release_date:d.first_air_date||'').slice(0,4);
+    const isM=d._type==='movie', title=isM?d.title:d.name;
+    const year=((isM?d.release_date:d.first_air_date)||'').slice(0,4);
+    const tr=(d['watch/providers']&&d['watch/providers'].results&&d['watch/providers'].results.TR)||null;
+    const trailer=trailerOf(d,title,year);
     const c=el('div','item');
 
-    let poster;
-    if(d.poster_path){poster=el('img','poster');poster.src=IMG+'w342'+d.poster_path;poster.alt=title+' afişi';poster.loading='lazy';}
-    else poster=el('div','poster');
+    let poster; if(d.poster_path){poster=el('img','poster');poster.src=IMG+'w342'+d.poster_path;poster.alt=title+' afişi';poster.loading='lazy';} else poster=el('div','poster');
     c.appendChild(poster);
 
     const inf=el('div','info');
-    inf.appendChild(el('span','rate','⭐ '+(d.vote_average||0).toFixed(1)));
-    inf.appendChild(el('div','tag',(isM?'Film':'Dizi')+(year?' · '+year:'')));
+    const top=el('div','top'); top.appendChild(el('span','tag',(isM?'Film':'Dizi')+(year?' · '+year:'')));
+    const right=el('div','right'); right.appendChild(el('span','rate','★ '+(d.vote_average||0).toFixed(1)));
+    const key=d._type+d.id, fb=el('button','fav'+(favs.some(f=>f.key===key)?' on':'')); fb.setAttribute('aria-label','Favorilere ekle'); fb.appendChild(svg('mark'));
+    fb.onclick=()=>{
+      const i=favs.findIndex(f=>f.key===key);
+      if(i>=0){favs.splice(i,1);fb.classList.remove('on');toast('Favorilerden çıkarıldı');}
+      else{favs.unshift({key,type:d._type,id:d.id,title,year,poster:d.poster_path,rate:d.vote_average||0,trailer:trailer.url,tkey:trailer.key||'',link:(tr&&tr.link)||''});fb.classList.add('on');toast('Favorilere eklendi');}
+      saveFavs();
+    };
+    right.appendChild(fb); top.appendChild(right); inf.appendChild(top);
     inf.appendChild(el('h2','',title));
 
     const genres=(d.genres||[]).slice(0,3).map(g=>g.name).join(' / ');
     const dur=isM?(d.runtime?d.runtime+' dk':''):(d.number_of_seasons?d.number_of_seasons+' sezon':'');
-    const meta=[dur,genres].filter(Boolean).join(' · ');
-    if(meta) inf.appendChild(el('p','meta',meta));
+    const meta=[dur,genres].filter(Boolean).join(' · '); if(meta) inf.appendChild(el('p','meta',meta));
 
     const crew=el('p','crew');
-    let lead=isM?((d.credits&&d.credits.crew)||[]).filter(x=>x.job==='Director').map(x=>x.name).slice(0,2):((d.created_by||[]).map(x=>x.name).slice(0,2));
+    const lead=isM?((d.credits&&d.credits.crew)||[]).filter(x=>x.job==='Director').map(x=>x.name).slice(0,2):(d.created_by||[]).map(x=>x.name).slice(0,2);
     if(lead.length){crew.appendChild(el('b','',isM?'Yönetmen: ':'Yaratıcı: '));crew.appendChild(document.createTextNode(lead.join(', ')));}
     const cast=((d.credits&&d.credits.cast)||[]).slice(0,3).map(x=>x.name);
-    if(cast.length){ if(lead.length) crew.appendChild(document.createElement('br')); crew.appendChild(el('b','','Oyuncular: '));crew.appendChild(document.createTextNode(cast.join(', '))); }
+    if(cast.length){if(lead.length)crew.appendChild(document.createElement('br'));crew.appendChild(el('b','','Oyuncular: '));crew.appendChild(document.createTextNode(cast.join(', ')));}
     if(crew.childNodes.length) inf.appendChild(crew);
-
     if(d.overview) inf.appendChild(el('p','ov',d.overview));
+    const why=el('div','why'); why.appendChild(el('b','','Neden bu öneri?')); why.appendChild(document.createTextNode(whyText(d,isM))); inf.appendChild(why);
 
-    // Platformlar (Türkiye)
-    const tr=(d['watch/providers']&&d['watch/providers'].results&&d['watch/providers'].results.TR)||null;
     const pl=el('div','plats');
     if(tr&&(tr.flatrate||tr.rent||tr.buy)){
       (tr.flatrate||[]).forEach(p=>pl.appendChild(el('span','plat sub',p.provider_name)));
@@ -204,22 +374,40 @@ function render(list){
     } else pl.appendChild(el('span','lbl','Türkiye’de platform bilgisi bulunamadı'));
     inf.appendChild(pl);
 
-    // Butonlar
-    const btns=el('div','btns');
-    const vids=((d.videos&&d.videos.results)||[]).filter(v=>v.site==='YouTube'&&(v.type==='Trailer'||v.type==='Teaser'));
-    vids.sort((a,b)=>(b.iso_639_1==='tr')-(a.iso_639_1==='tr')||(b.type==='Trailer')-(a.type==='Trailer'));
-    const tUrl=vids.length?'https://www.youtube.com/watch?v='+encodeURIComponent(vids[0].key):'https://www.youtube.com/results?search_query='+encodeURIComponent(title+' '+year+' fragman');
-    const a1=el('a','btn','▶ Fragmanı izle'); a1.href=tUrl; a1.target='_blank'; a1.rel='noopener noreferrer'; btns.appendChild(a1);
-    if(tr&&tr.link){const a2=el('a','btn alt','Nerede izlenir?'); a2.href=tr.link; a2.target='_blank'; a2.rel='noopener noreferrer'; btns.appendChild(a2);}
-    inf.appendChild(btns);
-
-    c.appendChild(inf);
-    out.appendChild(c);
+    const btns=el('div','btns'); btns.appendChild(trailerBtn(trailer,title,'Fragmanı izle'));
+    if(tr&&tr.link) btns.appendChild(linkBtn('Nerede izlenir?',tr.link,true));
+    inf.appendChild(btns); c.appendChild(inf); out.appendChild(c);
   });
-  const again=el('button','again','↻ Başka öner');
-  again.onclick=recommend;
-  out.appendChild(again);
+  const again=el('button','again','Başka öner'); again.onclick=recommend; out.appendChild(again);
 }
+
+// Favoriler
+function renderFavs(){
+  const box=$('favlist'); box.textContent='';
+  if(!favs.length){
+    const e=el('div','empty'); e.appendChild(svg('mark','ln')); e.appendChild(el('div','','Henüz favorin yok.'));
+    e.appendChild(el('div','','Kartlardaki yer imi simgesine dokunarak beğendiklerini buraya kaydedebilirsin.')); box.appendChild(e); return;
+  }
+  favs.forEach(f=>{
+    const c=el('div','item sm');
+    let p; if(f.poster){p=el('img','poster');p.src=IMG+'w185'+f.poster;p.alt=f.title+' afişi';p.loading='lazy';} else p=el('div','poster');
+    c.appendChild(p);
+    const inf=el('div','info');
+    const top=el('div','top'); top.appendChild(el('span','tag',(f.type==='movie'?'Film':'Dizi')+(f.year?' · '+f.year:'')));
+    top.appendChild(el('span','rate','★ '+Number(f.rate).toFixed(1))); inf.appendChild(top);
+    inf.appendChild(el('h2','',f.title));
+    const btns=el('div','btns');
+    if(f.trailer) btns.appendChild(trailerBtn({key:f.tkey||'',url:f.trailer},f.title,'Fragman'));
+    if(f.link) btns.appendChild(linkBtn('Platformlar',f.link,true));
+    const rm=el('button','btn alt','Kaldır'); rm.onclick=()=>{favs=favs.filter(x=>x.key!==f.key);saveFavs();renderFavs();toast('Favorilerden çıkarıldı');};
+    btns.appendChild(rm); inf.appendChild(btns); c.appendChild(inf); box.appendChild(c);
+  });
+}
+
+$('mclose').appendChild(svg('x','ln')); $('mclose').onclick=closeTrailer;
+$('modal').addEventListener('click',e=>{ if(e.target===$('modal')) closeTrailer(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeTrailer(); });
+checkKey();
 </script>
 </body>
 </html>
