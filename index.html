@@ -70,8 +70,16 @@ footer{color:#A7B5B5;border-color:#A7B5B52b;padding-bottom:24px}
 .mobile-nav button.active .nav-icon{color:#D6B982}
 .mobile-nav button:active{transform:scale(.96)}
 .mobile-nav button .nav-icon svg,.detail-nav a span:first-child svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mobile-nav button.active .nav-icon svg,.detail-nav a:first-child span:first-child svg{stroke-width:2}
-/* Safe rollback welcome layout: remove the text-led intro on small screens */
-@media(max-width:600px){#welcome{display:flex;flex-direction:column;justify-content:center;gap:0;min-height:calc(100svh - 140px);padding:12px 0 28px}#welcome>div:first-child{display:none!important}.welcome-art{width:100%;height:min(68svh,560px);min-height:390px}}
+/* Welcome recovery: keep the visual stage and useful actions visible, hide only intro copy */
+@media(max-width:720px){
+ #welcome{display:flex!important;flex-direction:column;justify-content:center;gap:14px;min-height:calc(100svh - 145px);padding:14px 0 26px}
+ #welcome>div:first-child{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:0}
+ #welcome>div:first-child>.eyebrow,#welcome>div:first-child>h1,#welcome>div:first-child>p,#welcome>div:first-child>.trust{display:none!important}
+ #welcome .welcome-cta{display:flex;justify-content:center;margin:0 0 2px}
+ #welcome .welcome-art{display:grid!important;width:100%;height:min(64svh,520px);min-height:350px}
+}
+@media(min-width:721px){#welcome .welcome-art{display:grid!important}}
+
 </style>
 </head>
 <body>
