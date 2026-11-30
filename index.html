@@ -115,9 +115,9 @@ async function handleCardAction(e){const b=e.target.closest('[data-action]');if(
 $('#startBtn').onclick=showApp;$('#headerExplore').onclick=showApp;$('#welcomePopular').onclick=()=>{showApp();setTimeout(()=>$('#popular').scrollIntoView({behavior:'smooth'}),100)};$('#backWelcome').onclick=showWelcome;$('#brandHome').onclick=e=>{e.preventDefault();showWelcome()};$('#navDiscover').onclick=e=>{e.preventDefault();showApp();$('#discover').scrollIntoView({behavior:'smooth'})};$('#navPopular').onclick=e=>{e.preventDefault();showApp();$('#popular').scrollIntoView({behavior:'smooth'})};$('#navLibrary').onclick=e=>{e.preventDefault();showApp();$('#library').scrollIntoView({behavior:'smooth'})};
 $('#searchBtn').onclick=()=>runSearch();$('#recommendBtn').onclick=()=>runSearch();$('#surpriseBtn').onclick=()=>runSearch(true);$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch()});$$('.quick-chip').forEach(b=>b.onclick=()=>{$('#prompt').value=b.dataset.prompt;runSearch()});$('#refreshTrending').onclick=loadTrending;$('#settingsBtn').onclick=()=>{$('#apiKey').value=key();$('#settingsModal').classList.add('open')};$('#saveKey').onclick=()=>{const v=$('#apiKey').value.trim();if(!v){toast('API anahtarını gir.');return}store.set('tmdb_key',v);$('#settingsModal').classList.remove('open');toast('Bağlantı anahtarı kaydedildi');loadTrending()};$$('.tab').forEach(b=>b.onclick=()=>{currentList=b.dataset.list;$$('.tab').forEach(x=>x.classList.toggle('active',x===b));renderSaved()});document.addEventListener('click',e=>{if(e.target.closest('[data-action]'))handleCardAction(e)});$$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).classList.remove('open'));$('#settingsModal').addEventListener('click',e=>{if(e.target.id==='settingsModal')e.currentTarget.classList.remove('open')});renderSaved();if(key())loadTrending();
 
-$('.mobile-nav button').forEach(b=>b.addEventListener('click',()=>{
+$$('.mobile-nav button').forEach(b=>b.addEventListener('click',()=>{
   const tab=b.dataset.mobile;
-  $('.mobile-nav button').forEach(x=>x.classList.toggle('active',x===b));
+  $$('.mobile-nav button').forEach(x=>x.classList.toggle('active',x===b));
   if(tab==='home'){showWelcome();return}
   showApp();
   if(tab==='discover'){document.querySelector('#discover').scrollIntoView({behavior:'smooth',block:'start'});return}
