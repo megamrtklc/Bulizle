@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0d12"><meta name="description" content="Bulizle — Film ve dizi keşfet, sana en uygun yapımı bul.">
+<meta name="theme-color" content="#17232D"><meta name="description" content="Bulizle — Film ve dizi keşfet, sana en uygun yapımı bul.">
 <title>Bulizle — Film ve Dizi Keşfet</title>
 <link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://api.themoviedb.org">
 <style>
@@ -20,6 +20,44 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:#78818f;text-a
 @media(max-width:1000px){.results{grid-template-columns:repeat(4,minmax(0,1fr))}.welcome{gap:25px}.welcome-art{height:420px}.art-poster{width:165px;height:245px}}
 @media(max-width:720px){.wrap{width:calc(100% - 28px)}header{height:65px}.nav{display:none}.brand{font-size:21px}.welcome{min-height:auto;grid-template-columns:1fr;padding:48px 0 42px;gap:28px}.welcome h1{font-size:53px;letter-spacing:-2.8px}.welcome p{font-size:14px}.welcome-art{height:310px}.art-poster{width:130px;height:190px;font-size:11px}.art-orbit{width:300px;height:300px}.app-view{padding-top:24px}.app-heading h1{font-size:29px}.app-heading{align-items:start;flex-direction:column}.discover{padding:15px}.search-row{display:grid;grid-template-columns:1fr auto}.search-row .primary{padding:10px 13px}.filters{grid-template-columns:repeat(2,1fr)}.discover-actions{align-items:start;flex-direction:column}.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.movie-body{padding:10px}.movie-title{font-size:13px;min-height:34px}.card-btn{font-size:10px}.saved-grid{grid-template-columns:repeat(2,1fr)}.section{margin:30px 0}.section-head h2{font-size:20px}}
 @media(max-width:380px){.welcome h1{font-size:45px}.welcome-art{height:270px}.art-poster{width:112px;height:165px}.filters{grid-template-columns:1fr}.results{gap:8px}.card-actions{flex-direction:column}}
+
+/* BULIZLE MOBILE APP THEME — NIGHT BLUE / CHAMPAGNE */
+:root{color-scheme:dark;--bg:#17232D;--surface:#263744;--surface2:#304451;--line:#A7B5B52b;--text:#F3EBDD;--muted:#A7B5B5;--gold:#D6B982;--gold2:#E7D2A9;--r:20px;--shadow:0 16px 40px #09131b66}
+html{scroll-padding-top:76px}
+body{background:#17232D;color:#F3EBDD;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.wrap{width:calc(100% - 28px);max-width:480px;margin-left:auto;margin-right:auto}
+header.wrap{height:62px;position:sticky;top:0;background:#17232D;z-index:8;border-bottom:1px solid #A7B5B52b}
+.brand{font-size:21px;color:#F3EBDD}.brand-mark{background:#D6B982;color:#17232D;box-shadow:none}.brand em{color:#D6B982}
+.nav{display:none}.header-actions{gap:7px}.header-actions .primary{display:none}
+.icon-btn,.secondary,.back{background:#263744;border:1px solid #A7B5B53b;color:#F3EBDD;border-radius:13px}
+.primary{background:#D6B982;color:#17232D;box-shadow:none;border-radius:13px}
+.welcome{min-height:calc(100svh - 145px);display:flex;flex-direction:column;justify-content:center;gap:25px;padding:38px 0 30px}
+.welcome h1{font-size:clamp(43px,12vw,57px);line-height:1.02;letter-spacing:-2.5px;color:#F3EBDD;margin:13px 0}
+.welcome h1 span{color:#D6B982}.welcome p{color:#A7B5B5;font-size:14px;line-height:1.75}
+.welcome-art{display:none}.trust{color:#A7B5B5;gap:12px;font-size:10px}
+.app-view{padding:22px 0 30px}.app-heading{display:block;margin:8px 0 20px}.app-heading h1{font-size:27px;line-height:1.15;letter-spacing:-1px;color:#F3EBDD}.app-heading p{font-size:13px;color:#A7B5B5;margin-top:7px}.app-heading .eyebrow{color:#D6B982}
+#backWelcome{display:none}
+.discover{padding:14px;background:#263744;border:1px solid #A7B5B52b;border-radius:20px;box-shadow:none}
+.search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.search-row input,#apiKey{background:#17232D;border:1px solid #A7B5B544;color:#F3EBDD;border-radius:12px;min-width:0}
+.search-row input::placeholder{color:#A7B5B5}.search-row .primary{padding:11px 14px}
+.chip{background:#17232D;border:1px solid #A7B5B544;color:#D7DEDC}.chip.active,.chip:hover{background:#D6B98220;border-color:#D6B982;color:#E7D2A9}
+.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.filters select{background:#17232D;border:1px solid #A7B5B544;color:#F3EBDD;border-radius:11px;padding:11px 9px}.filter-label{color:#A7B5B5}
+.discover-actions{align-items:stretch;flex-direction:column}.discover-actions>div{display:grid;grid-template-columns:1fr 1fr}.status{color:#A7B5B5}
+.section{margin:29px 0}.section-head h2{font-size:20px;color:#F3EBDD}.section-head p{color:#A7B5B5}.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.movie{background:#263744;border:1px solid #A7B5B52b;border-radius:15px;box-shadow:none}.movie:hover{transform:none;box-shadow:none;border-color:#D6B982}
+.poster{background:#304451}.rating{background:#17232D;color:#D6B982;border-color:#A7B5B544}.movie-body{padding:10px}.movie-title{color:#F3EBDD;font-size:13px}.meta{color:#A7B5B5}.card-btn{background:#17232D;border-color:#A7B5B544;color:#F3EBDD;border-radius:9px}.card-btn.detail{background:#D6B982;border-color:#D6B982;color:#17232D}.card-btn.saved{color:#D6B982;border-color:#D6B982}
+.saved-grid{grid-template-columns:1fr 1fr}.saved-item{background:#263744;border-color:#A7B5B52b}.saved-item b{color:#F3EBDD}.saved-item small{color:#A7B5B5}
+.tabs{gap:5px}.tab{border-color:#A7B5B544;color:#A7B5B5}.tab.active{background:#D6B98220;border-color:#D6B982;color:#E7D2A9}
+.modal{background:#101A22ed}.dialog{background:#263744;border-color:#A7B5B544}.dialog p{color:#A7B5B5}.dialog input{background:#17232D;border-color:#A7B5B544;color:#F3EBDD}
+footer{color:#A7B5B5;border-color:#A7B5B52b;padding-bottom:24px}
+.toast{background:#D6B982;color:#17232D;bottom:calc(88px + env(safe-area-inset-bottom))}
+.mobile-nav{position:fixed;z-index:15;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#17232Df5;border-top:1px solid #A7B5B544;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;backdrop-filter:blur(18px)}
+.mobile-nav button{border:0;background:transparent;color:#A7B5B5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px;min-width:0;font-size:10px}
+.mobile-nav button .nav-icon{font-size:19px;line-height:1.2}.mobile-nav button.active{color:#D6B982}.mobile-nav button.active .nav-icon{transform:translateY(-1px)}
+.empty{border-color:#A7B5B544;color:#A7B5B5;background:#263744}
+@media(min-width:721px){.wrap{max-width:480px}.welcome{min-height:calc(100svh - 150px)}.welcome-art{display:none}.app-view{padding-top:22px}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}}
+@media(max-width:380px){.welcome h1{font-size:43px}.filters{grid-template-columns:1fr}.card-actions{flex-direction:row}.card-btn{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -43,6 +81,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:#78818f;text-a
 <footer><div class="wrap">BULİZLE · İyi hikâyeler, doğru zamanda.</div></footer>
 <div class="modal" id="settingsModal"><div class="dialog"><div class="dialog-head"><h3>TMDB bağlantısı</h3><button class="close" data-close="settingsModal">✕</button></div><p>Film ve dizi kataloğunu kullanmak için TMDB API anahtarını gir. Anahtarın yalnızca bu cihazda saklanır.</p><input id="apiKey" type="password" placeholder="TMDB API anahtarı"><button class="primary" id="saveKey">Kaydet</button></div></div>
 <div class="toast" id="toast"></div>
+<nav class="mobile-nav" aria-label="Alt gezinme"><button class="active" data-mobile="home"><span class="nav-icon">⌂</span><span>Ana Sayfa</span></button><button data-mobile="discover"><span class="nav-icon">◈</span><span>Keşfet</span></button><button data-mobile="search"><span class="nav-icon">⌕</span><span>Ara</span></button><button data-mobile="library"><span class="nav-icon">▣</span><span>Listem</span></button><button data-mobile="profile"><span class="nav-icon">○</span><span>Profil</span></button></nav>
 <script>
 const API='https://api.themoviedb.org/3',IMG='https://image.tmdb.org/t/p/w500';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('bulizle_'+k))??d}catch{return d}},set(k,v){localStorage.setItem('bulizle_'+k,JSON.stringify(v))}};
@@ -64,5 +103,18 @@ function saveItem(id,type,arr){return arr.findIndex(x=>x.id===id&&x.type===type)
 async function handleCardAction(e){const b=e.target.closest('[data-action]');if(!b)return;const id=Number(b.dataset.id),type=b.dataset.type;if(b.dataset.action==='detail'){location.href='detail.html?id='+id+'&type='+type;return}let item=results.concat([]).find(x=>Number(x.id)===id&&x.media_type===type);if(!item){try{item=await api('/'+type+'/'+id)}catch(err){toast(err.message);return}}const entry={id,type,title:item.title||item.name,year:year(item),poster:item.poster_path?IMG+item.poster_path:'',genre_ids:(item.genre_ids||item.genres?.map(g=>g.id)||[])};const i=saveItem(id,type,favorites);if(i>=0){favorites.splice(i,1);toast('Listenden çıkarıldı')}else{favorites.unshift(entry);toast('Listene eklendi')}store.set('favorites',favorites);renderSaved();const isSaved=saveItem(id,type,favorites)>=0;b.classList.toggle('saved',isSaved);b.textContent=isSaved?'♥':'＋ Liste'}
 $('#startBtn').onclick=showApp;$('#headerExplore').onclick=showApp;$('#welcomePopular').onclick=()=>{showApp();setTimeout(()=>$('#popular').scrollIntoView({behavior:'smooth'}),100)};$('#backWelcome').onclick=showWelcome;$('#brandHome').onclick=e=>{e.preventDefault();showWelcome()};$('#navDiscover').onclick=e=>{e.preventDefault();showApp();$('#discover').scrollIntoView({behavior:'smooth'})};$('#navPopular').onclick=e=>{e.preventDefault();showApp();$('#popular').scrollIntoView({behavior:'smooth'})};$('#navLibrary').onclick=e=>{e.preventDefault();showApp();$('#library').scrollIntoView({behavior:'smooth'})};
 $('#searchBtn').onclick=()=>runSearch();$('#recommendBtn').onclick=()=>runSearch();$('#surpriseBtn').onclick=()=>runSearch(true);$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch()});$$('.quick-chip').forEach(b=>b.onclick=()=>{$('#prompt').value=b.dataset.prompt;runSearch()});$('#refreshTrending').onclick=loadTrending;$('#settingsBtn').onclick=()=>{$('#apiKey').value=key();$('#settingsModal').classList.add('open')};$('#saveKey').onclick=()=>{const v=$('#apiKey').value.trim();if(!v){toast('API anahtarını gir.');return}store.set('tmdb_key',v);$('#settingsModal').classList.remove('open');toast('Bağlantı anahtarı kaydedildi');loadTrending()};$$('.tab').forEach(b=>b.onclick=()=>{currentList=b.dataset.list;$$('.tab').forEach(x=>x.classList.toggle('active',x===b));renderSaved()});document.addEventListener('click',e=>{if(e.target.closest('[data-action]'))handleCardAction(e)});$$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).classList.remove('open'));$('#settingsModal').addEventListener('click',e=>{if(e.target.id==='settingsModal')e.currentTarget.classList.remove('open')});renderSaved();if(key())loadTrending();
+
+$('.mobile-nav button').forEach(b=>b.addEventListener('click',()=>{
+  const tab=b.dataset.mobile;
+  $('.mobile-nav button').forEach(x=>x.classList.toggle('active',x===b));
+  if(tab==='home'){showWelcome();return}
+  showApp();
+  if(tab==='discover'){document.querySelector('#discover').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(tab==='search'){document.querySelector('#prompt').focus();document.querySelector('#discover').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(tab==='library'){document.querySelector('#library').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(tab==='profile'){$('#apiKey').value=key();$('#settingsModal').classList.add('open')}
+}));
+if(location.hash){showApp();setTimeout(()=>{const target=location.hash==='#library'?'#library':location.hash==='#search'?'#prompt':'#discover';document.querySelector(target)?.scrollIntoView({block:'start'});},120)}
+
 </script>
 </body></html>
