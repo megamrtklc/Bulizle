@@ -114,7 +114,7 @@ $('.mobile-nav button').forEach(b=>b.addEventListener('click',()=>{
   if(tab==='library'){document.querySelector('#library').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(tab==='profile'){$('#apiKey').value=key();$('#settingsModal').classList.add('open')}
 }));
-if(location.hash){showApp();setTimeout(()=>{const target=location.hash==='#library'?'#library':location.hash==='#search'?'#prompt':'#discover';document.querySelector(target)?.scrollIntoView({block:'start'});},120)}
+if(location.hash){showApp();setTimeout(()=>{if(location.hash==='#settings'){$('#apiKey').value=key();$('#settingsModal').classList.add('open');return}const target=location.hash==='#library'?'#library':location.hash==='#search'?'#prompt':'#discover';document.querySelector(target)?.scrollIntoView({block:'start'});},120)}
 
 </script>
 </body></html>
