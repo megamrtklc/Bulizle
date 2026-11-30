@@ -70,68 +70,16 @@ footer{color:#A7B5B5;border-color:#A7B5B52b;padding-bottom:24px}
 .mobile-nav button.active .nav-icon{color:#D6B982}
 .mobile-nav button:active{transform:scale(.96)}
 .mobile-nav button .nav-icon svg,.detail-nav a span:first-child svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mobile-nav button.active .nav-icon svg,.detail-nav a:first-child span:first-child svg{stroke-width:2}
-.welcome-fallback-art{position:absolute;inset:0;overflow:hidden;background:linear-gradient(135deg,#101923,#263d4a 42%,#a47b4c 72%,#17232D)}.welcome-fallback-art:before{content:"";position:absolute;inset:-15%;background:linear-gradient(115deg,transparent 15%,#e6d1a144 38%,transparent 58%),radial-gradient(ellipse at 72% 28%,#e4b97799 0,transparent 34%),radial-gradient(ellipse at 24% 72%,#496a78 0,transparent 45%);animation:fallbackDrift 14s ease-in-out infinite alternate}.welcome-fallback-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101a25,transparent 78%)}.welcome-fallback-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;animation:heroKenBurns 18s ease-in-out infinite alternate}.welcome-poster-fallback{position:relative;aspect-ratio:2/2.8;overflow:hidden;border-radius:12px;border:1px solid #D6B98255;background:linear-gradient(145deg,#b58a58,#304451 54%,#111d28);box-shadow:0 9px 20px #07111b70}.welcome-poster-fallback img{width:100%;height:100%;display:block;object-fit:cover}.welcome-poster-fallback:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#101a25aa,transparent)}@keyframes fallbackDrift{to{transform:scale(1.12) translate3d(2%,-1%,0)}}\n.welcome-feature-art.image-failed{background:linear-gradient(145deg,#162b38,#9b754c 48%,#17232d)}.welcome-poster.poster-failed{background:linear-gradient(145deg,#354c58,#a47b4c,#17232d)}.welcome-poster.poster-failed:before{content:'✦';position:absolute;inset:0;display:grid;place-items:center;color:#e4c991;font-size:26px}\n.poster-failed{background:linear-gradient(145deg,#354c58,#a47b4c,#17232d)!important;position:relative}.poster-failed:after{content:'✦';position:absolute;inset:0;display:grid;place-items:center;color:#e4c991;font-size:26px}\n/* VISUAL-FIRST CINEMATIC MOBILE WELCOME */
-.welcome{width:100%;max-width:480px;min-height:calc(100svh - 138px);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:14px 0 22px;margin:0 auto}
-.welcome-intro{display:none!important}
-.welcome-kicker{display:flex;align-items:center;gap:8px;color:#D6B982;font-size:9px;font-weight:800;letter-spacing:2px}
-.welcome-kicker i{width:6px;height:6px;border-radius:50%;background:#D6B982;box-shadow:0 0 12px #D6B982;animation:welcomePulse 2s infinite}
-.welcome-intro h1{font-size:clamp(29px,8vw,37px);line-height:1.05;letter-spacing:-1.5px;margin:9px 0 0;color:#F3EBDD}
-.welcome-intro h1 em{font-style:normal;color:#D6B982}
-.welcome-subline{display:flex;align-items:center;gap:7px;margin-top:9px;color:#A7B5B5;font-size:11px}.welcome-subline span{color:#D6B982}
-.welcome-showcase{position:relative;display:flex;flex-direction:column;gap:12px;min-height:0;isolation:isolate}
-.welcome-glow{position:absolute;z-index:-1;left:10%;right:10%;top:12%;height:55%;background:#D6B982;filter:blur(75px);opacity:.13;animation:welcomeGlow 7s ease-in-out infinite alternate}
-.welcome-filmstrip{position:absolute;right:-13px;top:20px;z-index:3;color:#D6B98255;font-size:14px;letter-spacing:8px;writing-mode:vertical-rl;animation:filmFloat 8s ease-in-out infinite}
-.welcome-feature{height:clamp(350px,54svh,455px);min-height:350px;position:relative;overflow:hidden;border-radius:24px;border:1px solid #D6B98242;background:linear-gradient(145deg,#304451,#17232D 65%);box-shadow:0 24px 55px #07111b88;transform:translateZ(0)}
-.welcome-feature:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#ffffff10 42%,transparent 58%);transform:translateX(-130%);animation:welcomeShine 8s ease-in-out infinite}
-.welcome-feature-art,.welcome-feature-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.welcome-feature-art{background:radial-gradient(ellipse at 70% 25%,#9d805b 0,#40505a 28%,#17232D 78%);transition:opacity .5s}
-.welcome-feature-art img{animation:heroKenBurns 16s ease-in-out infinite alternate;filter:saturate(.8) contrast(1.06)}
-.welcome-feature-shade{position:absolute;inset:0;background:linear-gradient(0deg,#101a25 0%,#101a25e8 18%,#101a2560 48%,#101a2510 100%),linear-gradient(90deg,#17232D45,transparent 70%)}
-.welcome-feature-copy{position:absolute;left:19px;right:19px;bottom:25px;z-index:3}
-.welcome-feature-label{font-size:9px;letter-spacing:2px;color:#E4C991;font-weight:800}
-.welcome-feature-copy h2{font-size:clamp(24px,7vw,31px);line-height:1.08;letter-spacing:-.8px;margin:8px 0;color:#F3EBDD;max-width:300px;text-shadow:0 3px 18px #0008}
-.welcome-feature-copy p{font-size:11px;line-height:1.5;color:#C0C9C9;margin:0 0 14px}
-.welcome-feature-copy .primary{padding:12px 17px;border-radius:13px;font-size:12px;box-shadow:0 8px 25px #d6b98235}
-.welcome-feature-copy .primary span{font-size:16px;margin-left:8px}
-.welcome-feature-index{position:absolute;right:17px;top:17px;z-index:3;padding:7px 10px;border:1px solid #ffffff50;border-radius:30px;background:#17232D70;color:#F3EBDD;font-size:10px;backdrop-filter:blur(12px)}
-.welcome-feature-index i{font-style:normal;color:#D6B982;margin:0 3px}
-.welcome-poster-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;z-index:2}
-.welcome-poster{position:relative;aspect-ratio:2/2.8;border-radius:12px;overflow:hidden;border:1px solid #D6B98238;background:#263744;box-shadow:0 9px 20px #07111b70;transform:translateY(0);transition:transform .3s,border-color .3s}
-.welcome-poster:nth-child(even){transform:translateY(7px)}.welcome-poster:active{transform:scale(.96)}
-.welcome-poster img{width:100%;height:100%;object-fit:cover;display:block}
-.welcome-poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#101a25a8,transparent)}
-.welcome-poster-placeholder{aspect-ratio:2/2.8;border-radius:12px;background:linear-gradient(145deg,#304451,#263744 55%,#17232D);border:1px solid #D6B98230;display:grid;place-items:center;color:#D6B982;font-size:20px;animation:posterPulse 3s ease-in-out infinite alternate}
-.welcome-bottom-note{display:flex;justify-content:space-between;align-items:center;padding:2px 3px 0;color:#82939B;font-size:8px;letter-spacing:1.7px}
-.welcome-dots{display:flex;gap:5px}.welcome-dots i{width:5px;height:5px;border-radius:50%;background:#52616a}.welcome-dots i:first-child{background:#D6B982;box-shadow:0 0 8px #D6B982}
-.welcome-art,.welcome-cta,.trust{display:none!important}
-@keyframes welcomePulse{50%{opacity:.45;box-shadow:0 0 3px #D6B982}}
-@keyframes welcomeGlow{to{transform:translateY(18px) scale(1.13);opacity:.22}}
-@keyframes welcomeShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
-@keyframes heroKenBurns{from{transform:scale(1)}to{transform:scale(1.09)}}
-@keyframes filmFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(14px) rotate(4deg)}}
-@keyframes posterPulse{to{filter:brightness(1.2)}}
-@media(min-width:481px){.welcome{padding-top:28px}.welcome-feature{height:420px}}
-@media(prefers-reduced-motion:reduce){.welcome *,.welcome *:before,.welcome *:after{animation:none!important;transition:none!important}}
+/* Safe rollback welcome layout: remove the text-led intro on small screens */
+@media(max-width:600px){#welcome{display:flex;flex-direction:column;justify-content:center;gap:0;min-height:calc(100svh - 140px);padding:12px 0 28px}#welcome>div:first-child{display:none!important}.welcome-art{width:100%;height:min(68svh,560px);min-height:390px}}
 </style>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="#" id="brandHome"><span class="brand-mark">B</span><span>BULI<em>ZLE</em></span></a><nav class="nav"><a href="#discover" id="navDiscover">Keşfet</a><a href="#popular" id="navPopular">Popüler</a><a href="#library" id="navLibrary">Listem</a></nav><div class="header-actions"><button class="icon-btn" id="settingsBtn" aria-label="Ayarlar">⚙</button><button class="primary" id="headerExplore">Keşfet</button></div></header>
 <main>
 <section class="welcome wrap" id="welcome">
- <div class="welcome-intro"><span class="welcome-kicker"><i></i> BULİZLE SİNEMA EVRENİ</span><h1>İyi hikâyeler<br><em>burada başlar.</em></h1><div class="welcome-subline"><span>✦</span> Yeni dünyalar keşfet</div></div>
- <div class="welcome-showcase" id="welcomeShowcase">
-  <div class="welcome-glow"></div><div class="welcome-filmstrip" aria-hidden="true">✦　✦　✦　✦　✦</div>
-  <div class="welcome-feature" id="welcomeFeature">
-   <div class="welcome-feature-art" id="welcomeFeatureArt"><div class="welcome-fallback-art" aria-hidden="true"></div></div>
-   <div class="welcome-feature-shade"></div>
-   <div class="welcome-feature-copy"><span class="welcome-feature-label">ÖNE ÇIKAN HİKÂYE</span><h2>Bu akşam başka bir dünyaya geç.</h2><p>Yeni bir hikâye, yeni bir heyecan seni bekliyor.</p><button class="primary" id="startBtn">Keşfetmeye başla <span>↗</span></button></div>
-   <span class="welcome-feature-index">01 <i>/</i> 06</span>
-  </div>
-  <div class="welcome-poster-rail" id="welcomePosterRail">
-   <div class="welcome-poster-placeholder"><span>✦</span></div><div class="welcome-poster-placeholder"><span>✦</span></div><div class="welcome-poster-placeholder"><span>✦</span></div><div class="welcome-poster-placeholder"><span>✦</span></div>
-  </div>
-  <div class="welcome-bottom-note"><span>BU AKŞAMIN HİKÂYESİ</span><span class="welcome-dots"><i></i><i></i><i></i></span></div>
- </div>
+ <div><div class="eyebrow">SİNEMA KEYFİNİN YENİ ADRESİ</div><h1>Bu akşam<br><span>ne izlesek?</span></h1><p>Binlerce film ve dizi arasından ruhuna, zevkine ve zamanına en uygun yapımı keşfet. Karar vermeyi kolaylaştıralım; iyi seyirler başlayalım.</p><div class="welcome-cta"><button class="primary" id="startBtn">Keşfetmeye başla&nbsp; →</button><button class="secondary" id="welcomePopular">Popüler yapımlara göz at</button></div><div class="trust"><span>Kişisel öneriler</span><span>Film ve dizi arşivi</span><span>Ücretsiz keşif</span></div></div>
+ <div class="welcome-art"><div class="art-orbit"></div><div class="art-posters"><div class="art-poster back">YOUR NEXT<br>FAVORITE</div><div class="art-poster front">A GOOD<br>STORY<br>AWAITS</div></div><div class="art-bubble bubble-one">✦ <b>Sana özel seçimler</b>Her ruh hâline uygun</div><div class="art-bubble bubble-two">▶ <b>Keşfet · İzle · Keyif al</b>Yeni favorini bul</div><div class="art-note"><span>HİKÂYELERİN İÇİNE DAL</span><span>01 — BULİZLE</span></div></div>
 </section>
 <section class="app-view wrap" id="appView">
  <div class="app-heading"><div><div class="eyebrow">KEŞİF MERKEZİ</div><h1>Bugün ne izlemek istersin?</h1><p>Bir kelime yaz, filtrelerini seç veya sürprize izin ver.</p></div><button class="secondary" id="backWelcome">← Karşılama</button></div>
@@ -163,32 +111,7 @@ function showWelcome(){ $('#appView').classList.remove('active');$('#welcome').c
 function parseText(t){const s=t.toLocaleLowerCase('tr');let kind=$('#kind').value,genre=$('#genre').value,period=$('#period').value;if(/dizi|sezon|mini seri/.test(s))kind='tv';else if(/belgesel/.test(s)){kind='doc';genre='99'}else if(/film|sinema/.test(s))kind='movie';for(const [id,words] of Object.entries({'35':['komedi','komik','eğlenceli'],'28':['aksiyon'],'27':['korku'],'53':['gerilim','ters köşe'],'10749':['romantik','aşk'],'878':['bilim kurgu','uzay'],'18':['dram','duygusal'],'80':['suç','polisiye'],'9648':['gizem'],'99':['belgesel'],'16':['animasyon']})){if(words.some(w=>s.includes(w)))genre=id}if(/2020|son yıllar|yeni/.test(s))period='2020';if(/2010/.test(s))period='2010';if(/2000/.test(s))period='2000';$('#kind').value=kind;$('#genre').value=genre;$('#period').value=period}
 function card(x){const type=x.media_type|| (x.first_air_date?'tv':'movie'),id=Number(x.id),title=x.title||x.name||'İsimsiz yapım',saved=favorites.some(y=>y.id===id&&y.type===type),rating=Number(x.vote_average||0).toFixed(1);return '<article class="movie"><a class="poster" href="detail.html?id='+id+'&type='+type+'"><img loading="lazy" decoding="async" src="'+(x.poster_path?IMG+x.poster_path:'')+'" alt="'+esc(title)+' afişi" onerror="this.style.display=\'none\'"><span class="rating">★ '+rating+'</span></a><div class="movie-body"><div class="movie-title">'+esc(title)+'</div><div class="meta">'+(type==='tv'?'Dizi':'Film')+' · '+(year(x)||'Yıl bilgisi yok')+'</div><div class="card-actions"><button class="card-btn detail" data-action="detail" data-id="'+id+'" data-type="'+type+'">Detaylar</button><button class="card-btn '+(saved?'saved':'')+'" data-action="fav" data-id="'+id+'" data-type="'+type+'">'+(saved?'♥':'＋ Liste')+'</button></div></div></article>'}
 async function runSearch(surprise=false){const status=$('#status');$('#recommendBtn').disabled=true;status.textContent='Sana uygun yapımlar aranıyor…';try{if(surprise){const genres=['28','35','18','53','878','9648','12'];$('#genre').value=genres[Math.floor(Math.random()*genres.length)];$('#kind').value='all';$('#prompt').value='Bana sürpriz yap'}else if($('#prompt').value.trim())parseText($('#prompt').value);const kind=$('#kind').value,genre=$('#genre').value,period=$('#period').value,rating=Number($('#rating').value);const types=kind==='all'?['movie','tv']:[kind==='doc'?'movie':kind];const pages=await Promise.all(types.map(async type=>{const p={sort_by:'popularity.desc',include_adult:false,'vote_average.gte':rating||6,'vote_count.gte':type==='movie'?80:30};if(genre)p.with_genres=genre;if(kind==='doc')p.with_genres='99';if(period){const a=type==='tv'?'first_air_date':'primary_release_date';if(period==='2020')p[a+'.gte']='2020-01-01';if(period==='2010'){p[a+'.gte']='2010-01-01';p[a+'.lte']='2019-12-31'}if(period==='2000'){p[a+'.gte']='2000-01-01';p[a+'.lte']='2009-12-31'}if(period==='classic')p[a+'.lte']='1999-12-31'}return api('/discover/'+type,p).then(d=>(d.results||[]).map(x=>({...x,media_type:type}))) }));let all=pages.flat().filter(x=>x.poster_path&&!x.adult);const query=$('#prompt').value.trim();if(query&&!surprise&&!genre&&!/film|dizi|belgesel/i.test(query)){const search=await api('/search/multi',{query,include_adult:false});const exact=(search.results||[]).filter(x=>x.poster_path&&(x.media_type==='movie'||x.media_type==='tv'));if(exact.length)all=exact.concat(all)}const seen=new Set();results=all.filter(x=>{const k=x.media_type+':'+x.id;if(seen.has(k))return false;seen.add(k);return true}).slice(0,20);$('#resultTitle').textContent=surprise?'Senin için sürprizler':'Arama sonuçları';$('#resultSub').textContent=results.length+' yapım bulundu · Popülerlik ve izleyici puanına göre sıralandı';$('#results').innerHTML=results.length?results.map(card).join(''):'<div class="empty">Bu filtrelerle sonuç bulamadık. Farklı bir tür veya dönem dene.</div>';status.textContent='Keşif tamamlandı.';$('#resultsSection').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){status.textContent=e.message;$('#results').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}finally{$('#recommendBtn').disabled=false}}
-function renderWelcomeFallback(){
- const art=$('#welcomeFeatureArt');if(art)art.innerHTML='<div class="welcome-fallback-art" aria-hidden="true"></div>';
- const rail=$('#welcomePosterRail');if(rail)rail.innerHTML='<div class="welcome-poster-placeholder"><span>✦</span></div><div class="welcome-poster-placeholder"><span>✦</span></div><div class="welcome-poster-placeholder"><span>✦</span></div><div class="welcome-poster-placeholder"><span>✦</span></div>';
- $('#welcomeFeature .welcome-feature-copy h2').textContent='Bu akşam başka bir dünyaya geç.';
- $('#welcomeFeature .welcome-feature-copy p').textContent='Yeni bir hikâye, yeni bir heyecan seni bekliyor.';
- $('#welcomeFeature .welcome-feature-label').textContent='BULİZLE SİNEMA SEÇKİSİ';
- $('#welcomeFeature .welcome-feature-index').textContent='✦  •  ✦';
-}
-function renderWelcomeVisuals(items){
- const picks=(items||[]).filter(v=>v.poster_path&&(v.media_type==='movie'||v.media_type==='tv'));
- if(!picks.length){renderWelcomeFallback();return}
- for(let i=picks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picks[i],picks[j]]=[picks[j],picks[i]]}
- const lead=picks[0],backdrop='https://image.tmdb.org/t/p/original'+(lead.backdrop_path||lead.poster_path);
- const title=lead.title||lead.name||'Bu akşamın hikâyesi';
- const hero=$('#welcomeFeature');hero.dataset.id=lead.id;hero.dataset.type=lead.media_type||'movie';
-  const art=$('#welcomeFeatureArt');art.innerHTML='';const heroImg=document.createElement('img');heroImg.src=backdrop;heroImg.alt=title;heroImg.onerror=()=>{if(lead.poster_path&&heroImg.src.indexOf('/w500/')<0){heroImg.src='https://image.tmdb.org/t/p/w500'+lead.poster_path}else{heroImg.remove();art.classList.add('image-failed')}};art.appendChild(heroImg);
- $('#welcomeFeature .welcome-feature-copy h2').textContent=title;
- $('#welcomeFeature .welcome-feature-copy p').textContent=(lead.media_type==='tv'?'Dizi':'Film')+' · '+(lead.vote_average?'★ '+Number(lead.vote_average).toFixed(1)+' · ':'')+'Yeni favorin olabilir.';
- $('#welcomeFeature .welcome-feature-label').textContent='BUGÜNÜN VİTRİNİ';
- $('#welcomeFeature .welcome-feature-index').textContent='01 / '+String(Math.min(picks.length,6)).padStart(2,'0');
- const rail=$('#welcomePosterRail');rail.innerHTML=picks.slice(1,5).map(v=>'<a class="welcome-poster" href="detail.html?id='+v.id+'&type='+(v.media_type||'movie')+'"><img loading="eager" decoding="async" src="https://image.tmdb.org/t/p/w500'+esc(v.poster_path)+'" alt="'+esc(v.title||v.name||'')+'"></a>').join('');rail.querySelectorAll('img').forEach(img=>img.onerror=()=>{img.remove();img.parentElement.classList.add('poster-failed')});
- hero.onclick=e=>{if(!e.target.closest('#startBtn'))location.href='detail.html?id='+lead.id+'&type='+(lead.media_type||'movie')};
-}
-$('#startBtn').onclick=showApp;
-renderWelcomeFallback();
-async function loadTrending(){if(!key()){$('#trending').innerHTML='<div class="empty">Popüler yapımları görmek için TMDB API anahtarını ayarlara ekle.</div>';return}$('#trending').innerHTML='<div class="empty">Popüler yapımlar yükleniyor…</div>';try{const d=await api('/trending/all/week');const items=(d.results||[]).filter(x=>x.poster_path&&(x.media_type==='movie'||x.media_type==='tv')).slice(0,10);$('#trending').innerHTML=items.map(card).join('');renderWelcomeVisuals(items);$('#trending').dataset.loaded='1'}catch(e){$('#trending').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
+async function loadTrending(){if(!key()){$('#trending').innerHTML='<div class="empty">Popüler yapımları görmek için TMDB API anahtarını ayarlara ekle.</div>';return}$('#trending').innerHTML='<div class="empty">Popüler yapımlar yükleniyor…</div>';try{const d=await api('/trending/all/week');const items=(d.results||[]).filter(x=>x.poster_path&&(x.media_type==='movie'||x.media_type==='tv')).slice(0,10);$('#trending').innerHTML=items.map(card).join('');$('#trending').dataset.loaded='1'}catch(e){$('#trending').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
 function renderSaved(){const arr=currentList==='favorites'?favorites:watched;$('#savedList').innerHTML=arr.length?arr.map(x=>'<a class="saved-item" href="detail.html?id='+x.id+'&type='+x.type+'">'+(x.poster?'<img src="'+esc(x.poster)+'" alt="">':'')+'<span><b>'+esc(x.title)+'</b><small>'+(x.year||'')+' · '+(x.type==='tv'?'Dizi':'Film')+'</small></span></a>').join(''):'<div class="empty">Bu listen henüz boş.</div>'}
 function saveItem(id,type,arr){return arr.findIndex(x=>x.id===id&&x.type===type)}
 async function handleCardAction(e){const b=e.target.closest('[data-action]');if(!b)return;const id=Number(b.dataset.id),type=b.dataset.type;if(b.dataset.action==='detail'){location.href='detail.html?id='+id+'&type='+type;return}let item=results.concat([]).find(x=>Number(x.id)===id&&x.media_type===type);if(!item){try{item=await api('/'+type+'/'+id)}catch(err){toast(err.message);return}}const entry={id,type,title:item.title||item.name,year:year(item),poster:item.poster_path?IMG+item.poster_path:'',genre_ids:(item.genre_ids||item.genres?.map(g=>g.id)||[])};const i=saveItem(id,type,favorites);if(i>=0){favorites.splice(i,1);toast('Listenden çıkarıldı')}else{favorites.unshift(entry);toast('Listene eklendi')}store.set('favorites',favorites);renderSaved();const isSaved=saveItem(id,type,favorites)>=0;b.classList.toggle('saved',isSaved);b.textContent=isSaved?'♥':'＋ Liste'}
