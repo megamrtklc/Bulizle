@@ -58,6 +58,17 @@ footer{color:#A7B5B5;border-color:#A7B5B52b;padding-bottom:24px}
 @media(min-width:721px){.wrap{max-width:480px}.welcome{min-height:calc(100svh - 150px)}.welcome-art{display:none}.app-view{padding-top:22px}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}}
 @media(max-width:380px){.welcome h1{font-size:43px}.filters{grid-template-columns:1fr}.card-actions{flex-direction:row}.card-btn{font-size:10px}}
 
+
+/* Refined app-style bottom navigation */
+.mobile-nav{height:68px;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 10px calc(7px + env(safe-area-inset-bottom));gap:4px;background:rgba(23,35,45,.97);border-top:1px solid rgba(214,185,130,.20);box-shadow:0 -10px 28px rgba(5,13,20,.28)}
+.mobile-nav button{position:relative;border-radius:14px;gap:4px;padding:5px 2px;color:#91A2AA;font-size:10px;font-weight:550;letter-spacing:.1px;transition:background .18s,color .18s}
+.mobile-nav button:before{content:"";position:absolute;inset:0 4px;border-radius:12px;background:transparent;transition:background .18s}
+.mobile-nav button .nav-icon{position:relative;font-size:21px;line-height:1.1;font-weight:400}
+.mobile-nav button span:last-child{position:relative}
+.mobile-nav button.active{color:#E6CC9A}
+.mobile-nav button.active:before{background:rgba(214,185,130,.12)}
+.mobile-nav button.active .nav-icon{color:#D6B982}
+.mobile-nav button:active{transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -110,7 +121,7 @@ $('.mobile-nav button').forEach(b=>b.addEventListener('click',()=>{
   if(tab==='home'){showWelcome();return}
   showApp();
   if(tab==='discover'){document.querySelector('#discover').scrollIntoView({behavior:'smooth',block:'start'});return}
-  if(tab==='search'){document.querySelector('#prompt').focus();document.querySelector('#discover').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(tab==='search'){document.querySelector('#discover').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>document.querySelector('#prompt').focus(),220);return}
   if(tab==='library'){document.querySelector('#library').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(tab==='profile'){$('#apiKey').value=key();$('#settingsModal').classList.add('open')}
 }));
