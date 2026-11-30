@@ -27,11 +27,19 @@ html{scroll-padding-top:70px}body{background:#17232D;color:#F3EBDD;padding-botto
 .detail-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px;color:#A7B5B5;font-size:10px}.detail-nav a span:first-child{font-size:19px;line-height:1.2}.detail-nav a.active{color:#D6B982}
 @media(min-width:721px){.wrap{max-width:480px}.hero-inner{grid-template-columns:112px minmax(0,1fr)}.content{display:flex;flex-direction:column}.facts{order:-1}}
 
+
+/* Refined persistent navigation on detail view */
+.detail-nav{height:68px;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 10px calc(7px + env(safe-area-inset-bottom));gap:4px;background:rgba(23,35,45,.97);border-top:1px solid rgba(214,185,130,.20);box-shadow:0 -10px 28px rgba(5,13,20,.28)}
+.detail-nav a{position:relative;border-radius:14px;gap:4px;padding:5px 2px;color:#91A2AA;font-size:10px;font-weight:550;letter-spacing:.1px;transition:background .18s,color .18s}
+.detail-nav a:first-child{color:#E6CC9A}
+.detail-nav a:first-child:before{content:"";position:absolute;inset:0 4px;border-radius:12px;background:rgba(214,185,130,.12)}
+.detail-nav a span{position:relative}.detail-nav a span:first-child{font-size:21px;line-height:1.1;color:#D6B982}
+.detail-nav a:active{transform:scale(.96)}
 </style></head><body>
 <header class="top wrap"><a class="brand" href="index.html">BULI<span>ZLE</span></a><button class="back" onclick="history.length>1?history.back():location.href='index.html'">← Geri dön</button></header>
 <main id="main"><div class="status">Yapım bilgileri yükleniyor…</div></main>
 <div class="modal" id="trailerModal" role="dialog" aria-modal="true" aria-label="Fragman"><div class="dialog"><div class="dialog-head"><b id="trailerHeading">Resmî fragman</b><button class="close" id="closeTrailer" aria-label="Kapat">✕</button></div><div class="video" id="videoArea"></div></div></div><div class="toast" id="toast"></div>
-<nav class="detail-nav" aria-label="Alt gezinme"><a href="index.html"><span>⌂</span><span>Ana Sayfa</span></a><a href="index.html#discover"><span>◈</span><span>Keşfet</span></a><a href="index.html#search"><span>⌕</span><span>Ara</span></a><a href="index.html#library"><span>▣</span><span>Listem</span></a><a href="index.html#settings"><span>○</span><span>Profil</span></a></nav>
+<nav class="detail-nav" aria-label="Alt gezinme"><a href="index.html" aria-label="Ana Sayfa"><span>⌂</span><span>Ana Sayfa</span></a><a href="index.html#discover" aria-label="Keşfet"><span>✧</span><span>Keşfet</span></a><a href="index.html#search" aria-label="Ara"><span>⌕</span><span>Ara</span></a><a href="index.html#library" aria-label="Listem"><span>▤</span><span>Listem</span></a><a href="index.html#settings" aria-label="Profil"><span>◉</span><span>Profil</span></a></nav>
 <script>
 const API='https://api.themoviedb.org/3',IMG='https://image.tmdb.org/t/p/w500',BACK='https://image.tmdb.org/t/p/w1280';const params=new URLSearchParams(location.search),id=Number(params.get('id')),type=params.get('type')==='tv'?'tv':'movie';const $=s=>document.querySelector(s);const store={get(k,d){try{return JSON.parse(localStorage.getItem('bulizle_'+k))??d}catch{return d}},set(k,v){localStorage.setItem('bulizle_'+k,JSON.stringify(v))}};let item=null;
 function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function key(){return store.get('tmdb_key','')}function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}function yr(x){return (x.release_date||x.first_air_date||'').slice(0,4)}function fmtDate(s){if(!s)return '—';return new Date(s+'T00:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}
